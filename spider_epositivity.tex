@@ -1,0 +1,1265 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!50!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{pdftitle={Elementary positivity of the spiders S(nL, L-1, 1)},pdfsubject={Chromatic symmetric functions},pdfkeywords={spiders, e-positivity, symmetric functions},linkcolor=blue!45!black,citecolor=blue!45!black}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{Elementary positivity of the spiders $S(nL,L-1,1)$}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+For integers $L\ge2$ and $n\ge1$, we prove that the chromatic symmetric function of the spider $S(nL,L-1,1)$ is $e$-positive if and only if $\gcd(L,n!)=1$. Thus the first multiplier at which positivity fails is the least prime divisor of $L$. This settles the conjecture of Aliniaeifard, Wang, and van Willigenburg for $L=n!m+1$. For each prime $p\mid L$ with $p\le n$ we give an explicit negative coefficient. For the converse, we express the sign of a coefficient as a bound on the expected cost of a prefix of mass $L$ in a random permutation. A renewal inequality for shuffles controls this expectation when feasible prefix counts are separated. We combine it with a cyclic cancellation, descent in $n$, and parity estimates for sampling without replacement.
+
+\smallskip
+\noindent\emph{2020 Mathematics Subject Classification:} 05E05, 05C15, 05C05.
+
+\noindent\emph{Keywords:} chromatic symmetric function, $e$-positivity, spider, renewal inequality, Krawtchouk polynomial.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+For a finite simple graph $G = (V, E)$, Stanley~\cite{Sta95} introduced the \emph{chromatic symmetric function}
+\[
+  X_G(x_1, x_2, \dots) = \sum_{\kappa} \prod_{v \in V} x_{\kappa(v)},
+\]
+where the sum ranges over all proper colorings $\kappa \colon V \to \{1, 2, \dots\}$ of $G$. For an integer partition $\lambda = (\lambda_1, \lambda_2, \dots, \lambda_h)$, let $e_\lambda = e_{\lambda_1} e_{\lambda_2} \cdots e_{\lambda_h}$, where $e_j$ denotes the $j$-th elementary symmetric function. A central problem in algebraic combinatorics, motivated by the Stanley--Stembridge conjecture~\cite{Sta95} and its tree analogues, is to determine which graphs $G$ are \emph{$e$-positive}, meaning that $[e_\lambda] X_G \ge 0$ for every partition $\lambda$.
+
+For positive integers $a_1,a_2,a_3$, the \emph{spider} $S(a_1,a_2,a_3)$ consists of three paths of edge lengths $a_1,a_2,a_3$ meeting at a common endpoint. It has $a_1+a_2+a_3+1$ vertices. Zheng~\cite{Zhe22} used decompositions into paths to study $e$-positivity of spiders. Wang and Wang~\cite{WW23,WW21} classified several families with a leg of length one.
+
+In this paper we study the \emph{unit-arm family} $S(nL, L-1, 1)$, in which one leg has length $1$ and the longest leg is an integer multiple of one more than the middle leg. Several special cases were previously settled:
+\begin{itemize}[nosep]
+  \item For $n = 1$, the spider $S(L, L-1, 1)$ is known to be $e$-positive for every $L \ge 2$ (see~\cite[Introduction, after Conjecture~1.2]{TWW27}).
+  \item For $n = 2$ and odd $L = 2m + 1$, Tang, Wang, and Wang~\cite[Theorem~3.8]{TWW27} proved that $S(4m+2, 2m, 1)$ is $e$-positive for all $m \ge 1$, confirming a conjecture of Aliniaeifard, Wang, and van Willigenburg recorded in~\cite[Conjecture~6.2]{Zhe22}.
+\end{itemize}
+Our classification gives the full range of multipliers for each $L$.
+
+
+\begin{theorem}[Classification]\label{thm:main}
+For all integers $n \ge 1$ and $L \ge 2$,
+\[
+  S(nL, L-1, 1) \text{ is $e$-positive} \quad \Longleftrightarrow \quad \gcd(L, n!) = 1.
+\]
+\end{theorem}
+
+Equivalently, if we fix $L \ge 2$ and let $p_{\min}(L)$ denote the least prime divisor of $L$, then $S(nL, L-1, 1)$ is $e$-positive for $1 \le n < p_{\min}(L)$ and fails to be $e$-positive for every $n \ge p_{\min}(L)$.
+
+Aliniaeifard, Wang, and van Willigenburg conjectured $e$-positivity along the arithmetic progression $L \equiv 1 \pmod{n!}$, as recorded by Zheng~\cite{Zhe22}.
+
+\begin{conjecture}[Aliniaeifard, Wang, and van Willigenburg~{\cite[Conjecture~6.3]{Zhe22}}]\label{conj:AWvW}
+For all integers $m, n \ge 1$, the spider $S(n(n!m + 1), n!m, 1)$ is $e$-positive.
+\end{conjecture}
+
+Theorem~\ref{thm:main} immediately implies Conjecture~\ref{conj:AWvW}: setting $L = n!m + 1 \ge 2$ gives $\gcd(L, n!) = 1$. Moreover, Theorem~\ref{thm:main} yields many $e$-positive families outside the progression $L \equiv 1 \pmod{n!}$; for instance, when $n = 3$, Conjecture~\ref{conj:AWvW} covers $L \equiv 1 \pmod{6}$, whereas Theorem~\ref{thm:main} also establishes $e$-positivity for every $L \equiv 5 \pmod{6}$.
+
+\subsection{Notation}
+
+We say that a pair $(n, L)$ with $n \ge 1$ and $L \ge 2$ is \emph{admissible} if $\gcd(L, n!) = 1$. Note that every admissible pair satisfies $n < p_{\min}(L) \le L$. Throughout the paper we set
+\[
+  N = (n+1)L + 1, \qquad R = N - L = nL + 1,
+\]
+so that $S = S(nL, L-1, 1)$ has $N$ vertices. For a real number $u$ and an integer $k \ge 0$, we write $(u)_k = u(u-1)\cdots(u-k+1)$ for the falling factorial, with $(u)_0 = 1$, and we write $s_+ = \max(s, 0)$. For each integer $d \ge 2$, we define its \emph{head weight} by
+\[
+  z(d) = \frac{d}{d-1}.
+\]
+
+Given a partition $\lambda \vdash N$ with no parts equal to $1$, we fix the following global notation throughout the paper:
+\begin{itemize}[nosep]
+  \item $h = \ell(\lambda)$ is the total number of parts of $\lambda$;
+  \item $m_d$ is the multiplicity of $d$ in $\lambda$, and $m_* = \max_{d \ge 2} m_d$ is the maximum multiplicity;
+  \item $t = m_2$ is the number of parts equal to $2$, and $x = t/h$ is the density of twos;
+  \item $b = h - t$ is the number of parts of size at least $3$ (\emph{non-twos});
+  \item $a$ is the number of odd parts of $\lambda$.
+\end{itemize}
+To keep distinct copies of equal parts distinguishable in probabilistic arguments, we attach a distinct \emph{physical label} to each of the $h$ parts of $\lambda$ and consider a uniformly random permutation of these $h$ labelled parts. A \emph{short cut} (or simply a \emph{hit}) in a labelled permutation is a prefix whose part sizes sum to $L$; since all parts are positive, such a prefix is unique whenever it exists, and its complement is a suffix of total mass $R$.
+
+\subsection{Strategy of the proof}
+For a partition with no ones, let $X,Y$ be the means of the head weights on a hitting prefix of length $k$ and on its complement. The key quantity is
+\[
+ Q=\EE\left[\ind_{\rm hit}\frac{XY}{(k/h)X+(1-k/h)Y}\right].
+\]
+The integrand is zero on a miss. Proposition~\ref{prop:cut-cost} shows that the coefficient is nonnegative exactly when $Q\le1$. Since the quotient is at most $2$, a hit probability at most $1/2$ suffices. Above this threshold we have to keep track of the head weights, especially the weight $2$ of a part of size two.
+
+We first give the negative coefficient for every inadmissible pair. For the converse, the cases $n=1,2$ follow from the results above. For $n\ge3$, admissibility forces $\gcd(L,6)=1$. When $L=5$, the remaining admissible multipliers are $3,4$, and when $L=7$ they are $3,4,5,6$. All six cases follow from Wang and Wang~\cite[Corollary~3.4(2)--(3)]{WW21}. Thus a counterexample would have $L\ge11$. Fix such an $L$ and take the least failing admissible $n$. Every smaller positive multiplier is admissible, so all of them give $e$-positive spiders.
+
+The renewal inequality in Section~\ref{sec:renewal} exploits gaps between feasible prefix counts. Section~\ref{sec:descent} applies it to cyclic orders and uses minimality to restrict the part sizes. The packing and exchange arguments of Section~\ref{sec:packing} give further probability bounds. The remaining proof separates partitions according to the number $t$ of twos. At a minimal failure, $h\ge7$ and the following cases exhaust the possibilities.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Where it is excluded\\
+\midrule
+$t\ge3,\ x\ge2/7$ & Corollary~\ref{cor:parity}\\
+$h\ge9,\ x\le1/6$ & Corollary~\ref{cor:sparse}\\
+$t\ge3,\ 1/6<x<2/7$ & Theorem~\ref{thm:intermediate}\\
+$t\le1,\ h=7,8$ or $t=2,\ 7\le h\le11$ & Section~\ref{subsec:small-h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying script \texttt{verify\_bounds.py} gives exact rational checks of the numerical bounds and the finite coefficient comparisons in Sections~\ref{sec:parity}--\ref{sec:completion}.
+
+% ======================================================================
+\section{Path coefficients and necessity}\label{sec:path}
+
+Let $P_s$ denote the $s$-vertex path, with $X_{P_0} = 1$, and write $S = S(nL, L-1, 1)$. Applying Zheng's path decomposition~\cite[Lemma~4.4]{Zhe22} at the leaf of the unit arm expresses $X_S$ in terms of paths as
+\begin{equation}\label{eq:zheng}
+  X_S = X_{P_N} + e_1 X_{P_{N-1}} - X_{P_L} X_{P_R}.
+\end{equation}
+For a composition (word) $I = (d_1, \dots, d_k)$ with every part $d_i \ge 2$, define its weight $\wt(I) = \sum_{i=1}^k d_i$, its product weight $W(I) = \prod_{i=1}^k (d_i - 1)$, and $e_I = e_{d_1} \cdots e_{d_k}$. Setting $A_0 = B_0 = 1$, $A_s = B_s = 0$ for $s < 0$, and
+\[
+  B_s = \sum_{\wt(I) = s} W(I) e_I, \qquad A_s = \sum_{\wt(I) = s} z(d_1) W(I) e_I \qquad (s \ge 1),
+\]
+where the sums run over compositions $I$ with parts at least $2$, the Shareshian--Wachs formula for the chromatic symmetric function of a path~\cite[Table~1]{SW16} (in the composition formulation of~\cite[Lemma~2.1]{TWW27}) reads
+\begin{equation}\label{eq:path-formula}
+  X_{P_s} = A_s + e_1 B_{s-1} \qquad (s \ge 1).
+\end{equation}
+
+Our first proposition disposes of all partitions containing a $1$ and translates the $e$-positivity condition for all remaining partitions into an expectation over random permutations.
+
+\begin{proposition}\label{prop:cut-cost}
+Let $S = S(nL, L-1, 1)$ with $n \ge 1$ and $L \ge 2$.
+\begin{enumerate}[label=(\alph*), nosep]
+  \item If $\lambda \vdash N$ contains at least one part equal to $1$, then $[e_\lambda] X_S \ge 0$.
+  \item Suppose $\lambda = (d_1, \dots, d_h) \vdash N$ has $d_i \ge 2$ for all $i$. Let $\mu = \frac{1}{h} \sum_{i=1}^h z(d_i)$ and
+  \[
+    B_\lambda = \frac{h! \prod_{i=1}^h (d_i - 1)}{\prod_{d \ge 2} m_d!}.
+  \]
+  Permute the $h$ physically labelled parts of $\lambda$ uniformly at random, let $\ind_{\mathrm{hit}}$ be the indicator that some prefix $I$ has total mass $L$, let $k = |I|$, and let $X, Y$ denote the arithmetic means of $z(d)$ on $I$ and on its complement $I^c$, respectively. Define the \emph{cut cost}
+  \[
+    C_k(X, Y) = \frac{X Y}{\frac{k}{h} X + \bigl(1 - \frac{k}{h}\bigr) Y}.
+  \]
+  Then
+  \[
+    [e_\lambda] X_S = B_\lambda \mu (1 - Q), \qquad \text{where} \quad Q = \EE\bigl[\ind_{\mathrm{hit}} C_k(X, Y)\bigr].
+  \]
+  Moreover, each specified subset of $k$ physical labels of mass $L$ occurs as a hitting prefix with probability $1/\binom{h}{k}$, and $C_k(X, Y)$ is strictly increasing in both $X > 0$ and $Y > 0$ and satisfies
+  \begin{equation}\label{eq:Ck-linear}
+    C_k(X, Y) \le \Bigl(1 - \frac{k}{h}\Bigr) X + \frac{k}{h} Y \le 2.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Substituting~\eqref{eq:path-formula} into~\eqref{eq:zheng} and grouping powers of $e_1$ yields
+\begin{align}
+  X_S &= (A_N - A_L A_R) \nonumber \\
+      &\quad + e_1 (B_{N-1} + A_{N-1} - B_{L-1} A_R - A_L B_{R-1}) \label{eq:XS-expanded} \\
+      &\quad + e_1^2 (B_{N-2} - B_{L-1} B_{R-1}). \nonumber
+\end{align}
+Since every $A_s$ and $B_s$ uses only parts of size at least $2$, we immediately obtain $[e_\lambda] X_S = 0$ whenever $m_1(\lambda) \ge 3$.
+
+Suppose first that $m_1(\lambda) = 0$. Every composition $I$ rearranging $\lambda$ has the same product weight $W(I) = \prod_{i=1}^h (d_i - 1)$ and lifts to exactly $\prod_{d \ge 2} m_d!$ permutations of the $h$ physically distinct labels. Dividing by $B_\lambda$ therefore converts sums over compositions of type $\lambda$ into expectations over a uniformly random labelled permutation. For $A_N$, the expected head weight of the first label is $\mu$, giving $[e_\lambda] A_N = B_\lambda \mu$. On the other hand, concatenating compositions from $A_L$ and $A_R$ produces precisely those compositions of type $\lambda$ possessing a prefix of mass $L$, and this factorization is unique because part sizes are positive.
+
+Fix a subset $S_0$ of $k$ physical labels whose sizes sum to $L$ (note that $1 \le k \le h-1$ since $0 < L < N$). Exactly $k!(h-k)!$ of the $h!$ labelled permutations have $S_0$ as their initial $k$-element prefix, giving probability $1/\binom{h}{k}$. Conditioned on this event, the internal orderings of $S_0$ and $S_0^c$ are independent and uniform, so the head weights of the first label of $S_0$ and the first label of $S_0^c$ are independent with means $X$ and $Y$. Hence $[e_\lambda](A_L A_R) = B_\lambda \EE[\ind_{\mathrm{hit}} X Y]$. Writing $\theta = k/h$, any cut satisfies $\theta X + (1 - \theta)Y = \mu$, whence $XY = \mu C_k(X, Y)$ and $[e_\lambda](A_N - A_L A_R) = B_\lambda \mu (1 - Q)$. Setting $D_0 = \theta X + (1 - \theta)Y$, we compute
+\[
+  \frac{\partial C_k}{\partial X} = \frac{(1 - \theta) Y^2}{D_0^2} > 0, \qquad \frac{\partial C_k}{\partial Y} = \frac{\theta X^2}{D_0^2} > 0.
+\]
+Finally, $C_k(X, Y)^{-1} = \frac{1-\theta}{X} + \frac{\theta}{Y}$, so the weighted harmonic--arithmetic mean inequality gives $C_k(X, Y) \le (1-\theta)X + \theta Y \le 2$, because $z(d) \le 2$ for every $d \ge 2$. This proves~(b).
+
+Now suppose $m_1(\lambda) = 1$, and write $\lambda = \lambda' \cup \{1\}$ where $\lambda' \vdash N-1$ has no ones. Dividing the coefficient of $e_{\lambda'}$ in $B_{N-1} + A_{N-1} - B_{L-1} A_R - A_L B_{R-1}$ by $B_{\lambda'}$, the first two terms contribute $1 + \mu(\lambda') \ge 2$. In a random labelled permutation of $\lambda'$, the term $B_{L-1} A_R$ contributes the first suffix head at a prefix of mass $L-1$, while $A_L B_{R-1}$ contributes the first prefix head at a prefix of mass $L$. Because all parts of $\lambda'$ are at least $2$, no single permutation can hit both $L-1$ and $L$; since every head is at most $2$, the subtracted expectation is at most $2 \le 1 + \mu(\lambda')$.
+
+Finally, if $m_1(\lambda) = 2$, write $\lambda = \lambda'' \cup \{1, 1\}$ with $\lambda'' \vdash N-2$ having no ones. In $B_{N-2} - B_{L-1} B_{R-1}$, all compositions of type $\lambda''$ carry the same positive weight $W(\lambda'')$, and $B_{N-2}$ counts all such compositions whereas $B_{L-1} B_{R-1}$ counts the subset having a prefix of mass $L-1$. The difference is therefore nonnegative, completing~(a).
+\end{proof}
+
+\begin{example}
+Consider $S(15, 4, 1)$ ($n = 3$, $L = 5$) and $\lambda = (3^5, 2^3) \vdash 21$. Every prefix of mass $5$ consists of one $3$ and one $2$ ($k = 2$), so there are $5 \cdot 3 = 15$ hitting pairs among $\binom{8}{2} = 28$ pairs, giving hit probability $15/28$. On each hit, $X = \frac{1}{2}(3/2 + 2) = 7/4$ and $Y = \frac{1}{6}(4 \cdot \frac{3}{2} + 2 \cdot 2) = 5/3$, so $C_2(7/4, 5/3) = 140/81$ and $Q = \frac{15}{28} \cdot \frac{140}{81} = \frac{25}{27} < 1$. With $B_\lambda = \frac{8! \cdot 2^5}{5! 3!} = 1792$ and $\mu = 27/16$, Proposition~\ref{prop:cut-cost} gives $[e_{(3^5, 2^3)}] X_{S(15,4,1)} = 1792 \cdot \frac{27}{16} \bigl(1 - \frac{25}{27}\bigr) = 224$.
+\end{example}
+
+Next we show that $\gcd(L, n!) = 1$ is necessary for $e$-positivity.
+
+\begin{proposition}\label{prop:necessity}
+Suppose $p \le n$ is prime and $p \mid L$. Write $L = ps$ with $s \ge 1$ and set $M = (n+1)s$. Then $(p+1, p^{M-1}) \vdash N$ and
+\[
+  [e_{(p+1, p^{M-1})}] X_S = (p-1)^{M-3} \bigl(1 - p^2 (n + 1 - p) s\bigr) < 0.
+\]
+\end{proposition}
+
+\begin{proof}
+First observe that $(p+1) + (M-1)p = Mp + 1 = (n+1)L + 1 = N$, with $M = (n+1)s \ge 3$ and $M - s = ns \ge 2$ since $n \ge p \ge 2$. For any $j \ge 1$, the unique composition of type $(p^j)$ has $[e_{(p^j)}] A_{jp} = z(p)(p-1)^j = p(p-1)^{j-1}$. For any $j \ge 2$, there are $j$ compositions of type $(p+1, p^{j-1})$, each of product weight $W = p(p-1)^{j-1}$: one begins with $p+1$ (head $\frac{p+1}{p}$) and $j-1$ begin with $p$ (head $\frac{p}{p-1}$). Hence
+\[
+  [e_{(p+1, p^{j-1})}] A_{jp + 1} = (p+1)(p-1)^{j-1} + (j-1)p^2(p-1)^{j-2} = (p-1)^{j-2}(j p^2 - 1).
+\]
+In $A_L A_R$, any composition of weight $L = ps$ drawn from the parts of $(p+1, p^{M-1})$ cannot include $p+1 \equiv 1 \pmod{p}$, so the short factor must have type $(p^s)$ and the long factor must have type $(p+1, p^{M-s-1})$. Applying~\eqref{eq:XS-expanded} gives
+\begin{align*}
+  [e_{(p+1, p^{M-1})}] X_S &= (p-1)^{M-2}(M p^2 - 1) - p(p-1)^{s-1} \cdot (p-1)^{M-s-2}\bigl((M-s)p^2 - 1\bigr) \\
+  &= (p-1)^{M-3} \Bigl[(p-1)(M p^2 - 1) - p\bigl((M-s)p^2 - 1\bigr)\Bigr] \\
+  &= (p-1)^{M-3} \bigl(1 - p^2(M - ps)\bigr) = (p-1)^{M-3} \bigl(1 - p^2(n + 1 - p)s\bigr).
+\end{align*}
+Since $p \ge 2$, $n + 1 - p \ge 1$, and $s \ge 1$, we have $p^2(n+1-p)s \ge 4 > 1$, so this coefficient is strictly negative.
+\end{proof}
+
+% ======================================================================
+\section{A renewal inequality for shuffles}\label{sec:renewal}
+
+Fix the internal orders of two classes of labels and shuffle them uniformly. A prefix is specified by a grid point $(v,j)$ counting the ordinary and marked labels it contains. If the ordinary sizes are multiples of $d$ and the marked sizes are not, two consecutive marked counts cannot both attain a prescribed residue modulo $d$. The next lemma converts this separation into a probability bound. The correction term is supported on cuts leaving all marked labels on one side.
+
+\begin{lemma}\label{lem:renewal}
+Consider a uniform shuffle of $m \ge 0$ ordinary labels and $q \ge 1$ marked labels, and put $h = m + q$ and $\rho = m/h$. Assume that both the target mass and its complement are strictly positive, and that at every fixed pair of internal orders of the two label classes:
+\begin{enumerate}[label=(\roman*), nosep]
+  \item for each marked prefix count $j \in \{0, \dots, q\}$, at most one ordinary prefix count $v \in \{0, \dots, m\}$ hits the target; and
+  \item when the feasible cells $(v, j)$ are listed in increasing order of $j$, successive marked ranks $j$ differ by at least $2$ while the ordinary ranks $v$ strictly decrease.
+\end{enumerate}
+Let $P$ be the hit probability, and define $a_s = (m)_s / (h)_s$ for $0 \le s \le m$ and $a_s = 0$ for $s > m$. On any hit with $j \in \{0, q\}$ (a \emph{pure} hit), let $s \ge 1$ be the number of labels on the marker-free side and let $I_{\mathrm{pure}}$ be the indicator of $\{j \in \{0, q\}\}$. Then
+\begin{equation}\label{eq:renewal-length}
+  (1 + \rho) P \le 1 + \rho \, \EE\bigl[I_{\mathrm{pure}} \, a_{2s} / a_s\bigr],
+\end{equation}
+where $I_{\mathrm{pure}} a_{2s}/a_s$ is understood as $0$ off the event of a pure hit. In particular, at fixed internal orders a pure cell of length $s$ contributes an excess above $\frac{1}{1+\rho}$ of at most $\frac{\rho}{1+\rho} a_{2s}$, and since $a_{2s}/a_s \le \rho^s \le \rho$, if $E = \PP(\text{hit with } j \in \{0, q\})$ then
+\begin{equation}\label{eq:renewal-basic}
+  P - \frac{\rho^2}{1 + \rho} E \le \frac{1}{1 + \rho}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We condition throughout on fixed internal orders of the $m$ ordinary labels and the $q$ marked labels; averaging the resulting conditional bound over all internal orders will yield~\eqref{eq:renewal-length}. Note that on any pure hit ($j = 0$ or $j = q$), positivity of both target masses forces $1 \le s \le m$, so $a_s > 0$.
+
+If $q = 1$, then $j \in \{0, 1\}$, so the spacing assumption~(ii) permits at most one feasible cell, which necessarily lies at $j \in \{0, 1\}$ and has probability $a_s = 1 - s/h$ for some $1 \le s \le m$. If $2s \le h$, then $a_{2s} = 1 - 2s/h$ (including when $2s = h = m+1$, where both sides vanish), so
+\[
+  1 + \rho a_{2s} - (1 + \rho) a_s = 1 + \rho\Bigl(1 - \frac{2s}{h}\Bigr) - (1 + \rho)\Bigl(1 - \frac{s}{h}\Bigr) = (1 - \rho)\frac{s}{h} \ge 0.
+\]
+If $2s > h$, then $a_s = 1 - s/h < 1/2$, whence $(1 + \rho)a_s < (1 + \rho)/2 \le 1$. Thus~\eqref{eq:renewal-length} holds for $q = 1$.
+
+Assume henceforth that $q \ge 2$. The conditional probability of realizing a specific grid cell $(v, j) \in \{0, \dots, m\} \times \{0, \dots, q\}$ (meaning the first $v+j$ slots contain $v$ ordinary and $j$ marked labels) is the hypergeometric kernel
+\[
+  K(v, j) = \frac{\binom{v+j}{j} \binom{h-v-j}{q-j}}{\binom{h}{q}}.
+\]
+Note that $K(v, 0) = a_v$ and $K(v, q) = a_{m-v}$. Put $\gamma = \frac{\rho}{1+\rho} < \frac{1}{2}$, $c_s = a_{2s}/a_s$, and $w(s) = 1 - \gamma c_s > 0$ for $0 \le s \le m$. Define a modified kernel $\widetilde{K}(v, j)$ by multiplying row $j = 0$ by $w(v)$, multiplying row $j = q$ by $w(m-v)$, and leaving all interior rows $1 \le j \le q-1$ unchanged. Because a pure hit of length $s$ has probability $a_s$ and is discounted by $a_s(1 - w(s)) = \gamma a_{2s}$ in $\widetilde{K}$, proving~\eqref{eq:renewal-length} reduces to showing that for any feasible family $\mathcal{F}$ of cells satisfying~(i) and~(ii),
+\begin{equation}\label{eq:Ktilde-goal}
+  \sum_{(v, j) \in \mathcal{F}} \widetilde{K}(v, j) \le \frac{1}{1 + \rho}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 1: Unimodality and monotonicity of row and column modes.}
+For the unweighted kernel $K$, the horizontal ratio
+\[
+  \frac{K(v+1, j)}{K(v, j)} = \Bigl(1 + \frac{j}{v+1}\Bigr) \frac{m - v}{m - v + q - j}
+\]
+is nonincreasing in $v$ and nondecreasing in $j$. By symmetry between ordinary and marked labels, $\frac{K(v, j+1)}{K(v, j)}$ is nonincreasing in $j$ and nondecreasing in $v$. Recall that for a positive sequence on a finite integer interval whose successive ratios $u_{r+1}/u_r$ are nonincreasing, the sequence is unimodal and its leftmost mode is the least index $r$ with $u_{r+1}/u_r \le 1$ (or the right endpoint if all ratios exceed $1$); pointwise increasing the ratios moves the leftmost mode weakly to the right.
+
+Examine the rows of $\widetilde{K}$. For $0 \le s \le m$, put $d_s = a_s - a_{s+1} = \binom{h-s-1}{q-1}/\binom{h}{q}$ (with $d_s = 0$ for $s > m$), which is nonnegative and nonincreasing in $s$. Along row $j = 0$, we have $\widetilde{K}(v, 0) = a_v - \gamma a_{2v}$, whose downward step is
+\[
+  \widetilde{K}(v, 0) - \widetilde{K}(v+1, 0) = d_v - \gamma(d_{2v} + d_{2v+1}) \ge (1 - 2\gamma) d_v \ge 0,
+\]
+and this inequality is strict for $0 \le v < m$ since $2\gamma < 1$. Thus row $j = 0$ is unimodal with leftmost mode $0$; by reflection $v \mapsto m - v$, row $j = q$ is strictly increasing (when $m > 0$) and has leftmost mode $m$ (or $0$ when $m = 0$). Since the interior rows $1 \le j \le q-1$ are unweighted, every row of $\widetilde{K}$ is unimodal and the leftmost row modes are nondecreasing in $j$.
+
+Now examine the columns of $\widetilde{K}$. For fixed $v$, discounting the two endpoints $j = 0$ and $j = q$ increases $\widetilde{K}(v, 1)/\widetilde{K}(v, 0)$ and decreases $\widetilde{K}(v, q)/\widetilde{K}(v, q-1)$, preserving nonincreasing successive ratios in $j$; hence every column of $\widetilde{K}$ is unimodal. To verify that the leftmost column modes are nondecreasing in $v$, it suffices to check that the first ratio $\frac{\widetilde{K}(v, 1)}{\widetilde{K}(v, 0)} = \frac{q(v+1)}{(h-v)w(v)}$ and the last ratio $\frac{\widetilde{K}(v, q)}{\widetilde{K}(v, q-1)}$ are nondecreasing in $v$; by reflection $(v, j) \mapsto (m-v, q-j)$, the last ratio at $v$ is the reciprocal of the first ratio at $m-v$, so checking the first ratio suffices.
+
+For $1 \le s \le m$, define $L_s = \frac{h-s}{s}(1 - c_s)$. When $2s \le h$, consider drawing $q$ labels without replacement from $h - s$ labels, of which $s$ are distinguished: the probability of avoiding all $s$ distinguished labels is $\binom{h-2s}{q}/\binom{h-s}{q} = c_s$, while decomposing according to the position $i+1 \in \{1, \dots, q\}$ of the first distinguished draw gives $1 - c_s = \sum_{i=0}^{q-1} \frac{s (h-2s)_i}{(h-s)(h-s-1)_i}$, whence
+\[
+  L_s = \sum_{i=0}^{q-1} \frac{(h - 2s)_i}{(h - s - 1)_i}.
+\]
+For fixed $i$ the summand is zero if $h-2s<i$. Otherwise it is a product of positive factors
+\[
+\frac{h-2s-k}{h-s-1-k}=2-\frac{h-k-2}{h-s-1-k}\qquad(0\le k<i),
+\]
+each nonincreasing in $s$. Hence $L_s$ is nonincreasing on $2s\le h$ and $1\le L_s\le q$. For $2s>h$ we have $c_s=0$ and $L_s=(h-s)/s<1$, still decreasing. Set $L_0=q$. Then
+\[
+  \frac{(h - s) w(s)}{s + 1} = \frac{(1 - \gamma)(h - s) + \gamma s L_s}{s + 1} \qquad (0 \le s \le m).
+\]
+Treating $L_s$ as a fixed constant $\ell_0 \le q$, the right-hand side decreases in $s$ because $\gamma q = \frac{mq}{2m+q} \le \frac{h(h+1)}{2m+q} = (1-\gamma)(h+1)$; replacing $L_s$ by $L_{s+1} \le L_s$ decreases it further. Hence $\frac{q(v+1)}{(h-v)w(v)}$ increases weakly in $v$, and the leftmost column modes are nondecreasing in $v$.
+
+\smallskip
+\noindent\emph{Step 2: Two-coordinate pooling onto a single diagonal.}
+Observe that if $x_1 \ge \dots \ge x_r$ is a nonincreasing sequence of integers and $\mu_1 \le \dots \le \mu_r$ is a nondecreasing sequence of integer modes, then the closed intervals $I_i = [\min(x_i, \mu_i), \max(x_i, \mu_i)]$ intersect pairwise (for $i \le i'$, $\min(x_i, \mu_i) \le \mu_i \le \mu_{i'} \le \max(x_{i'}, \mu_{i'})$ and $\min(x_{i'}, \mu_{i'}) \le x_{i'} \le x_i \le \max(x_i, \mu_i)$), so $\bigcap_{i=1}^r I_i$ contains an integer; the same holds with both monotonicities reversed.
+
+If $\mathcal{F}$ is empty, \eqref{eq:Ktilde-goal} is trivial. Otherwise list $\mathcal{F} = \{(v_i, j_i)\}_{i=0}^{r-1}$ in strictly increasing order of $j_i$.
+\begin{itemize}[nosep]
+  \item \emph{Horizontal move:} Because $v_i$ strictly decreases, $v_i + i$ is nonincreasing in $i$, whereas if $\mu_{\mathrm{row}}(j_i)$ is the leftmost mode of row $j_i$, then $\mu_{\mathrm{row}}(j_i) + i$ is nondecreasing in $i$. Choosing a common integer $x_*$ in the intersection of the intervals between $v_i + i$ and $\mu_{\mathrm{row}}(j_i) + i$, each $x_* - i$ lies between $v_i$ and $\mu_{\mathrm{row}}(j_i)$, so $0 \le x_* - i \le m$ and $\widetilde{K}(x_* - i, j_i) \ge \widetilde{K}(v_i, j_i)$.
+  \item \emph{Vertical move:} Because $j_{i+1} - j_i \ge 2$, the shifted values $j_i - 2i$ are nondecreasing in $i$, while as $i$ increases, $x_* - i$ decreases, so the leftmost column modes $\mu_{\mathrm{col}}(x_* - i) - 2i$ are nonincreasing in $i$. Choosing a common integer $y_*$ between $j_i - 2i$ and $\mu_{\mathrm{col}}(x_* - i) - 2i$ for all $i$, we obtain $0 \le y_* + 2i \le q$ and $\widetilde{K}(x_* - i, y_* + 2i) \ge \widetilde{K}(x_* - i, j_i)$.
+\end{itemize}
+The resulting cells $(v'_i, j'_i) = (x_* - i, y_* + 2i)$ are pairwise distinct and all lie on the line $2v + j = K$, where $K = 2x_* + y_*$. If $r = 1$, we skip the moves and simply take the line $2v + j = 2v_0 + j_0$ through the sole cell $(v_0, j_0)$; since both target masses are positive, $(v_0, j_0) \notin \{(0,0), (m,q)\}$, so $1 \le K \le 2m + q - 1$. If $r \ge 2$, the $r$ distinct grid points $(v'_i, j'_i)$ cannot all lie on $2v + j = 0$ or $2v + j = 2m + q$, since each extreme line meets $[0, m] \times [0, q]$ in a single point; hence $1 \le K \le 2m + q - 1$ in all cases.
+
+\smallskip
+\noindent\emph{Step 3: Renewal recurrence along the diagonal.}
+Include every grid point $(v, j) \in \{0, \dots, m\} \times \{0, \dots, q\}$ on $2v + j = K$. In a uniformly random word made of $m$ twos and $q$ ones (total mass $W = 2m + q$), a prefix of mass $K$ corresponds to a unique cell $(v, j)$ on $2v + j = K$, realized with probability $K(v, j)$. By word reversal (which reflects $(v, j) \mapsto (m-v, q-j)$ and preserves $\widetilde{K}$), we may assume $1 \le K \le W/2$. Let $p_K(m)$ denote the unweighted probability that a random word of $m$ twos and $q$ ones hits mass $K$, with $p_0(m) = 1$.
+
+A word misses the proper target $K$ if and only if some $2$ starts at mass $K-1$ and steps over $K$; deleting that $2$ establishes a bijection with words of $m-1$ twos and $q$ ones hitting $K-1$. Since the ratio of total word counts is $\binom{m+q-1}{q}/\binom{m+q}{q} = m/h$, we have $1 - p_K(m) = \frac{m}{h} p_{K-1}(m-1)$ for $m \ge 1$ and $1 \le K \le W-1$. Iterating once gives
+\[
+  p_K(m) = \frac{q}{h} + \frac{m(m-1)}{h(h-1)} p_{K-2}(m-2) \qquad (m \ge 2,\ 2 \le K \le W/2),
+\]
+where $0 \le K - 2 \le (W - 4)/2$. Put $f_m = \frac{h}{W} = \frac{1}{1+\rho}$. Using $h^2 - qW = (m+q)^2 - q(2m+q) = m^2$, we compute
+\begin{align*}
+  f_m - \frac{q}{h} - \frac{(m)_2}{(h)_2} f_{m-2}
+  &= \frac{m^2}{hW} - \frac{m(m-1)(h-2)}{h(h-1)(W-4)} \\
+  &= \frac{m\bigl[m(h-1)(W-4) - (m-1)(h-2)W\bigr]}{(h)_2 W(W-4)} \\
+  &= \frac{m\bigl[W(W-2) - 4m(h-1)\bigr]}{(h)_2 W(W-4)} = \frac{m q (q - 2)}{(h)_2 W(W-4)} \ge 0,
+\end{align*}
+since $q \ge 2$. Therefore $\Delta_K(m) = p_K(m) - f_m$ satisfies $\Delta_K(m) \le \frac{(m)_2}{(h)_2} \Delta_{K-2}(m-2)$. For the base cases of this recurrence: $p_1(m) = q/h \le f_m$; $p_K(0) = 1 = f_0$; and for $m = 1$ with $1 \le K \le q+1$, the single $2$ skips $K$ in exactly one of its $q+1$ positions, giving $p_K(1) = \frac{q}{q+1} < \frac{q+1}{q+2} = f_1$.
+
+Consequently, if $K$ is odd or $K > m$, iterating the recurrence terminates at $K' = 1$ or $m' \in \{0, 1\}$ with a positive target, yielding $\Delta_K(m) \le 0$. If instead $K = 2s \le m$ ($s \ge 1$), then $s$ iterations reach $(0, m-2s)$ with accumulated factor $\prod_{j=0}^{s-1} \frac{(m-2j)_2}{(h-2j)_2} = \frac{(m)_{2s}}{(h)_{2s}} = a_{2s}$, giving
+\[
+  p_{2s}(m) - f_m \le a_{2s} (1 - f_{m-2s}) \le \gamma a_{2s},
+\]
+since $1-f_{m-2s}\le\gamma$. The cell $(s,0)$ on this diagonal loses exactly $\gamma a_{2s}$ under the discount, and no other cell gains weight. This proves~\eqref{eq:Ktilde-goal} and hence~\eqref{eq:renewal-length}. For a pure hit, $1\le s\le m$. If $2s>m$ the correction ratio is zero. Otherwise
+\[
+ \frac{a_{2s}}{a_s}=\prod_{i=0}^{s-1}\frac{m-s-i}{h-s-i}\le\rho^s\le\rho,
+\]
+which proves~\eqref{eq:renewal-basic}.
+\end{proof}
+
+% ======================================================================
+\section{Circular orders and descent in the multiplier}\label{sec:descent}
+
+We next use cyclic permutations to eliminate any partition that cannot pack three pairwise disjoint subsets of sum $L$, and then exploit the minimality of $n$ to confine all part sizes to $[2, L+1] \setminus \{L\}$.
+
+\begin{proposition}[At most two disjoint short sets]\label{prop:circular}
+Let $n \ge 3$ and let $L \ge 3$ be odd. If $\lambda \vdash N$ has no parts equal to $1$ and admits at most two pairwise disjoint subsets of physical labels summing to $L$, then $[e_\lambda] X_S \ge 0$.
+\end{proposition}
+
+\begin{proof}
+Arrange the $h$ physically labelled parts of $\lambda$ in a directed cyclic order around a circle of circumference $N$, marking the starting point of each part. Draw a directed arrow from a part's start $u$ to the point $v$ located $L$ units ahead along the circle whenever $v$ is also the start of a part. Rooting the cyclic order at any of its $h$ starts produces a linear labelled word whose first label has head $z(u)$, accounting for $A_N$; rooting at the tail $u$ of an arrow $u \to v$ produces a linear word with a prefix of mass $L$, contributing $z(u) z(v)$ to $A_L A_R$. Thus, up to the positive factor $\prod_{i=1}^h (d_i - 1) / \prod_{d \ge 2} m_d!$, the coefficient $[e_\lambda] X_S$ equals the sum over all $(h-1)!$ labelled cyclic orders of
+\[
+  \sum_{u} z(u) - \sum_{u \to v} z(u) z(v).
+\]
+
+Every vertex in this directed graph has indegree at most $1$ and outdegree at most $1$. Three consecutive arrows $u_0 \to u_1 \to u_2 \to u_3$ cannot wrap around the circle since $3L < 4L + 1 \le N$, so they would determine three pairwise disjoint label sets of mass $L$, contradicting our hypothesis. Likewise, a directed $1$-cycle or $2$-cycle is impossible because $0 < L < 2L < N$. Every connected component is therefore an isolated vertex, a single arrow, or a directed $2$-arrow path:
+\begin{itemize}[nosep]
+  \item An \emph{isolated vertex} corresponds to a rooted linear word having neither a prefix of mass $L$ nor a suffix of mass $L$; it contributes $+z(u) > 0$.
+  \item A \emph{single arrow} with heads $x, y \in (1, 2]$ contributes $x + y - xy = 1 - (x-1)(y-1) \ge 0$.
+  \item A \emph{two-arrow path} rooted at its initial vertex reads as a linear word $K H T$, where $\wt(K) = \wt(H) = L$ and $\wt(T) = N - 2L = (n-1)L + 1$. By our packing hypothesis, the labels of $T$ contain no subset of mass $L$; conversely, whenever $\wt(K) = \wt(H) = L$ and $T$ contains no $L$-subset, $KHT$ forms a two-arrow component (an arrow entering $K$ or leaving $T$ would cut an $L$-subset out of $T$).
+\end{itemize}
+
+Let $x, y, z$ be the head weights of the initial labels of $K, H, T$, so that $KHT$ has score $x + y + z - xy - yz$. Swapping $K$ and $H$ pairs $KHT$ with $HKT$ without fixed points (their initial physical labels are distinct), giving the combined paired score
+\[
+  (2 - z)(x + y) + 2z - 2xy.
+\]
+We compensate every negative score by injectively assigning isolated rooted words from three pairwise disjoint families, according to how many of $K, H$ begin with a $2$.
+
+\smallskip
+\noindent\emph{Case 1: Both $K$ and $H$ start with $2$.}
+Here $x = y = 2$, so each ordered component $KHT$ has score $2 + 2 + z - 4 - 2z = -z$. Fix the ordered word $T$ and the complementary label set $U = \operatorname{labels}(K) \cup \operatorname{labels}(H)$ of cardinality $h'$ and mass $2L$. Let $m$ be the number of even labels in $U$. Because $L$ is odd and both $K$ and $H$ start with $2$, each of $K, H$ contains at least one $2$ and at least one odd label, so $m \ge 2$, $h' - m \ge 2$, and $h' \ge 4$. On $U$, mark the $h' - m$ odd labels: any prefix of mass $L$ (and its mass-$L$ complement) must contain an odd number of marked labels, so no pure hit exists ($E = 0$) and consecutive feasible marked ranks differ by at least $2$. By Lemma~\ref{lem:renewal}, the fraction of permutations of $U$ hitting $L$ is at most $\frac{1}{1 + m/h'} = \frac{h'}{h'+m}$, so the fraction of permutations of $U$ that \emph{miss} $L$ is at least $\frac{m}{h'+m}$.
+
+On the other hand, each ordered pair $(K, H)$ of this type is uniquely encoded by the word $K \rev(H)$ (split at its unique prefix of mass $L$), whose first and last labels are both $2$. In a uniform permutation of $U$, both endpoints are twos with probability at most $\frac{(m)_2}{(h')_2}$, and conditioned on any two prescribed endpoint twos, deleting them leaves $m - 2$ even and $h' - m$ odd labels of total mass $2L - 4$ with odd target $L - 2 \ge 1$. Applying Lemma~\ref{lem:renewal} again bounds the fraction of permutations of $U$ of the form $K \rev(H)$ by
+\[
+  \frac{(m)_2}{(h')_2} \cdot \frac{h' - 2}{h' + m - 4} \le \frac{m}{h' + m},
+\]
+where the inequality holds because clearing positive denominators yields $(h' - m)\bigl[(h' - 2)(h' + m) - 2(h' - 1)\bigr] \ge 0$ for $h' \ge 4$ and $m \ge 2$. Fixing a global reference order on all physical labels, we match each word $K \rev(H)$ lexicographically to a distinct miss $M$ of $U$ and assign $KHT$ to the rooted word $T M$. Because $\wt(T) = (n-1)L + 1 > L$ and $T$ contains no $L$-subset, $TM$ has no $L$-prefix; because $\wt(M) = 2L$ and $M$ misses $L$, $TM$ has no $L$-suffix (an $L$-suffix of $M$ would leave an $L$-prefix of $M$). Thus $TM$ is an isolated root with initial head $z$, compensating $-z$. Cutting $TM$ at mass $N - 2L$ recovers $T$ and $M$, making this map injective.
+
+\smallskip
+\noindent\emph{Case 2: Exactly one of $K, H$ starts with $2$.}
+Write the unordered pair $\{KHT, HKT\}$ in its unique orientation with $K = (k, U_1)$ ($k \ge 3$) and $H = (2, V_1)$. Here $x = \frac{k}{k-1}$ and $y = 2$, so the paired score is $4 - (2 + z)\frac{k}{k-1}$. Whenever this paired score is negative, its debt satisfies $(2 + z)\frac{k}{k-1} - 4 \le 4 \cdot \frac{3}{2} - 4 = 2$. We assign the pair to the rooted word $W_2 = (2, U_1, k, V_1, T)$, whose initial head is $2$. Since $\wt(2, U_1) = L + 2 - k < L < L + 2 = \wt(2, U_1, k)$, the label $k$ steps strictly across mass $L$; since $\wt(T) > L$ and $T$ has no $L$-subset, $W_2$ has no $L$-suffix either. Hence $W_2$ is an isolated root providing $+2$. Cutting $W_2$ at mass $2L$ recovers $T$, and locating the unique label $k$ crossing mass $L$ recovers $U_1, V_1$, and the initial $2$.
+
+\smallskip
+\noindent\emph{Case 3: Neither $K$ nor $H$ starts with $2$.}
+Now $x, y \le 3/2$, and the paired score $(2-z)(x+y) + 2z - 2xy$ decreases in both $x$ and $y$ because $2 - z - 2y < 0$ and $2 - z - 2x < 0$. If $z \le 3/2$, its minimum at $x = y = 3/2$ is $\frac{3}{2} - z \ge 0$. If $z = 2$, the paired score is $4 - 2xy$, which is negative only when $xy > 2$; since any part $\ge 4$ has head $\le 4/3$ and $\frac{3}{2} \cdot \frac{4}{3} = 2$, both $K$ and $H$ must start with $3$ ($x = y = 3/2$). Then each ordered component $K = (3_1, U_1)$, $H = (3_2, V_1)$, $T = (2, Z_1)$ has score $\frac{3}{2} + \frac{3}{2} + 2 - \frac{9}{4} - 3 = -\frac{1}{4}$. Assign it to the rooted word $W_3 = (2, U_1, 3_1, V_1, 3_2, Z_1)$ of initial head $2 \ge \frac{1}{4}$. Here $3_1$ spans $(L-1, L+2)$ (crossing $L$) and $3_2$ spans $(2L-1, 2L+2)$ (crossing $2L$), while $\wt(Z_1) = (n-1)L - 1 \ge 2L - 1 > L$ with $Z_1 \subset T$ containing no $L$-subset, so $W_3$ is isolated and uniquely determines $(K, H, T)$ via the labels starting at $L-1$ and $2L-1$.
+
+\smallskip
+\noindent\emph{Disjointness of the three images.}
+Every image $TM$ in Case~1 has a suffix of mass $2L$ (namely $M$) that contains an $L$-subset (the labels of $K$). In Case~2, any suffix of mass $2L$ of $W_2$ lies inside $T$, since $\wt(T) = (n-1)L + 1 > 2L$, and $T$ contains no $L$-subset. In Case~3, mass $N - 2L = (n-1)L + 1$ falls strictly inside $3_2$ when $n = 3$ (since $2L - 1 < 2L + 1 < 2L + 2$) and inside $Z_1 \subset T$ when $n \ge 4$, so $W_3$ likewise cannot have a suffix of mass $2L$ containing an $L$-subset. Finally, $W_2$ has an exact cut at mass $2L$, whereas $W_3$ has $3_2$ crossing $2L$. The three image families are therefore pairwise disjoint, proving $[e_\lambda] X_S \ge 0$.
+\end{proof}
+
+\begin{remark}\label{rem:n1}
+The identical cyclic-order identity immediately gives a self-contained proof that $S(L, L-1, 1)$ ($n = 1$) is $e$-positive for every $L \ge 2$: by Proposition~\ref{prop:cut-cost}(a) we may assume $m_1(\lambda) = 0$, and on a circle of circumference $N = 2L + 1$ no directed $2$-arrow path can exist (two consecutive arcs of mass $L$ would leave a complementary arc of mass $1$, impossible when all parts are $\ge 2$). Every component is therefore an isolated vertex or a single arrow, both contributing nonnegatively.
+\end{remark}
+
+We now bring in the minimality of a hypothetical counterexample $n$ at fixed $L \ge 11$. For any multiset $\nu$ of parts $\ge 2$ with $\wt(\nu) > L$, write $Q_\nu(L)$ for its expected cut cost at prefix mass $L$.
+
+\begin{lemma}[Part-size descent]\label{lem:descent}
+Fix $L \ge 11$, and suppose $n \ge 3$ is the least admissible multiplier for which $S(nL, L-1, 1)$ is not $e$-positive. If $\lambda \vdash N$ has no ones and $[e_\lambda] X_S < 0$, then $m_L = 0$ and every part of $\lambda$ lies in $[2, L+1] \setminus \{L\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $r = m_L > 0$, and remove all $r$ parts of size $L$ from $\lambda$ to obtain $\nu$ of mass $(n + 1 - r)L + 1$. Because no part equals $1$, we cannot have $r = n + 1$, so $1 \le r \le n \le L - 1$. If $r < n$, then $1 \le n - r < n$ is admissible (as $(n-r)! \mid n!$), so minimality of $n$ and Proposition~\ref{prop:cut-cost} give $Q_\nu(L) \le 1$. If $r = n$, then $\wt(\nu) = L + 1$ and $\nu$ cannot contain a subset of mass $L$ (its complement would have mass $1$), so $Q_\nu(L) = 0 \le 1$.
+
+Put $u = z(L) = \frac{L}{L-1}$, $\varepsilon = u - 1 = \frac{1}{L-1}$, $m = \ell(\nu) \ge 1$, $H_0 = m + r = h$, and $Z = \sum_{d \in \nu} z(d)$. Inserting the $r$ physical labels of size $L$ uniformly among a random ordering of $\nu$ produces a uniform ordering of $\lambda$, with full mean $\mu = \frac{Z + ru}{H_0}$. A hit involving a new $L$-label must be a singleton prefix; this occurs with probability $r/H_0$, short mean $u$, and conditional long mean $\frac{Z + (r-1)u}{H_0 - 1}$, contributing
+\[
+  Q_{\mathrm{sing}} = \frac{r u \bigl(Z + (r-1)u\bigr)}{(H_0 - 1)(Z + ru)}.
+\]
+
+If $\nu$ admits no hits of mass $L$, then $Q = Q_{\mathrm{sing}}$. For $m \ge 2$, we have $H_0 - 1 = m + r - 1 \ge r + 1$ and $r \le L - 1$, so $Q_{\mathrm{sing}} < \frac{ru}{H_0 - 1} \le \frac{r L}{(L-1)(r+1)} \le 1$. For $m = 1$, the single part of $\nu$ has mass $(n+1-r)L + 1 \ge L + 1$, so $Z \le \frac{L+1}{L} < u$ and $(L-1)(Z + ru)(1 - Q_{\mathrm{sing}}) = u(L - r) - Z \ge u - Z > 0$, again giving $Q < 1$.
+
+Suppose now that $\nu$ admits hits of mass $L$; since $L \notin \nu$ and complements are nonempty, every old hit has length $2 \le k \le m - 1$, forcing $m \ge 3$. An old hit of length $k$ with old long mean $y \ge 1$ survives insertion if and only if all $r$ new labels land after the first $k$ old labels, which has probability $a_k = (m)_k / (H_0)_k$. Conditioned on survival, the suffix consists of the $m - k$ old suffix labels (head sum $(m - k)y$) together with all $r$ new labels (head sum $ru$), so the new long mean is
+\[
+  \frac{(m - k)y + ru}{H_0 - k} = y + \frac{r(u - y)}{H_0 - k} \le y\Bigl(1 + \frac{r\varepsilon}{H_0 - k}\Bigr),
+\]
+because $y(1 + \frac{r\varepsilon}{H_0-k}) - (y + \frac{r(u-y)}{H_0-k}) = \frac{r u (y - 1)}{H_0 - k} \ge 0$. Since $a_k - a_{k+1} = a_k \frac{r}{H_0 - k} = \binom{H_0 - k - 1}{r - 1}/\binom{H_0}{r}$, the factor
+\[
+  f(k) = a_k\Bigl(1 + \frac{r\varepsilon}{H_0 - k}\Bigr) = a_k + \varepsilon(a_k - a_{k+1})
+\]
+is nonincreasing in $k$, so $f(k) \le f(2) = \frac{m(m-1)(m - 2 + ru)}{H_0(H_0 - 1)(H_0 - 2)}$. Multiplying by the ratio of old to new full means $\frac{Z/m}{(Z + ru)/H_0}$ and using $Q_\nu(L) \le 1$, we obtain
+\[
+  Q \le Q_{\mathrm{sing}} + \frac{(m - 1) Z (m - 2 + ru)}{(H_0 - 1)(H_0 - 2)(Z + ru)}.
+\]
+Using $m - 2 + ru = H_0 - 2 + r\varepsilon$ and $H_0 - 1 - ru = m - 1 - r\varepsilon$, multiplying $1 - Q$ by $(H_0 - 1)(Z + ru)$ yields at least
+\begin{align*}
+  &(H_0 - 1)(Z + ru) - ru\bigl(Z + (r-1)u\bigr) - \frac{(m-1)Z(m - 2 + ru)}{H_0 - 2} \\
+  &\qquad = r\varepsilon\Bigl[L m - u(r - 1) - Z\Bigl(1 + \frac{m - 1}{H_0 - 2}\Bigr)\Bigr] \ge \frac{r}{L - 1}\bigl[(L - 4)m - u(r - 1)\bigr] > 0,
+\end{align*}
+where the last two steps use $Z \le 2m$, $H_0 - 2 = m + r - 2 \ge m - 1$, $u(r - 1) \le \frac{L(L-2)}{L-1} < L$, $m \ge 3$, and $3(L - 4) > L$ for $L \ge 11$. Hence $Q < 1$, contradicting $[e_\lambda] X_S < 0$. Thus $m_L = 0$.
+
+Finally, suppose $\lambda$ contains a part $d \ge L + 2$. Replace that single physical label by a part of size $d - L \ge 2$ to obtain $\lambda' \vdash nL + 1$. Under the identical permutation of physical labels, no hitting prefix of mass $L$ in $\lambda$ could contain $d$, so every hit in $\lambda$ remains a hit in $\lambda'$ with the same short mean $X$ and a strictly larger long mean $Y' > Y$ (since $z(d - L) > z(d)$). By monotonicity of $C_k$ (Proposition~\ref{prop:cut-cost}(b)), every existing hit has larger cost and any newly created hit contributes nonnegatively, so $Q_{\lambda'}(L) \ge Q_\lambda(L) > 1$. This contradicts the $e$-positivity of $S((n-1)L, L-1, 1)$ at the smaller admissible multiplier $n - 1 \ge 2$.
+\end{proof}
+
+\begin{lemma}\label{lem:length-bounds}
+At a minimal admissible failure $(n, L)$ with $\lambda \vdash N$ having no ones and $[e_\lambda] X_S < 0$, we have $n \ge 3$, $L \ge 11$ odd, $h \ge n + 4$, and $(n, h) \neq (4, 8)$. Moreover, every long side of mass $R$ contains at least four labels.
+\end{lemma}
+
+\begin{proof}
+As noted in the introduction, the base cases give $n \ge 3$ and $L \ge 11$ with $\gcd(L, 6) = 1$ (so $L$ is odd). By Proposition~\ref{prop:circular} and Lemma~\ref{lem:descent}, $\lambda$ admits three pairwise disjoint subsets of mass $L$ and all parts lie in $[2, L+1] \setminus \{L\}$. Each of those three subsets uses at least two labels ($\ge 6$ labels in total), and the remaining mass is $N - 3L = (n - 2)L + 1 > (n - 3)(L + 1)$ (since $n < L$), requiring at least $n - 2$ additional labels; hence $h \ge n + 4$. If $(n, h) = (4, 8)$, the two remaining labels would have to sum to $2L + 1$ with parts in $[2, L+1] \setminus \{L\}$, which is impossible because $(L+1) + (L-1) = 2L < 2L + 1 < 2L + 2$.
+
+For a long side of mass $R = nL + 1$, since $nL + 1 > (n - 1)(L + 1)$ it always uses at least $n$ labels, which is at least $4$ when $n \ge 4$. When $n = 3$, a $3$-label long side summing to $3L + 1 = 3(L+1) - 2$ with $L$ absent must consist of $(L+1, L+1, L-1)$. None of these three parts can belong to a subset of mass $L$ (since $1 \notin \lambda$), leaving only mass $N - R = L$ to supply three disjoint subsets of mass $L$, a contradiction.
+\end{proof}
+
+% ======================================================================
+\section{Packing and boundary exchanges}\label{sec:packing}
+
+We establish two general upper bounds on hit probabilities: a packing bound for pure prefixes preceding distinguished labels, and an adjacent-transposition bound across the cut boundary.
+
+\begin{lemma}[Block packing]\label{lem:packing}
+In a population containing $s \ge 1$ distinguished labels, let $\nu$ be the maximum number of pairwise disjoint subsets of the remaining labels whose masses equal $D > 0$. Under a uniformly random ordering of all labels, the probability that a prefix of mass $D$ occurs strictly before the first distinguished label is at most $\frac{\nu}{\nu + s}$. Moreover, the same bound holds conditionally for every fixed relative ordering of the $s$ distinguished labels.
+\end{lemma}
+
+\begin{proof}
+Removing the $s$ distinguished labels splits any permutation into $s + 1$ (possibly empty) gaps of ordinary labels. Within each gap, greedily extract consecutive initial blocks of mass $D$ until the remaining tail of that gap has no initial prefix of mass $D$; positivity of the part sizes makes this parsing unique. Suppose $r$ ordered blocks of mass $D$ are extracted in total across all $s + 1$ gaps, so $0 \le r \le \nu$.
+
+Condition on the unordered set of these $r$ extracted ordered blocks, the ordered residual tails of all $s + 1$ gaps, and the relative order of the $s$ distinguished labels. Every word in this equivalence class is uniquely reconstructed by choosing one of the $r!$ permutations of the $r$ distinct blocks and allocating them to the $s + 1$ gaps according to a weak composition $(c_0, c_1, \dots, c_s)$ of $r$ (prepending the allocated blocks to each gap's residual tail). Indeed, greedy parsing recovers each inserted block in full (as its proper prefixes have mass $< D$) and halts at the residual tail.
+
+A prefix of mass $D$ precedes the first distinguished label if and only if $c_0 \ge 1$. For $r = 0$ this fraction is $0$; for $r \ge 1$, out of $\binom{r+s}{s}$ weak compositions, $\binom{r+s-1}{s}$ satisfy $c_0 \ge 1$, giving conditional probability $\frac{r}{r+s} \le \frac{\nu}{\nu+s}$. Averaging over all equivalence classes completes the proof.
+\end{proof}
+
+\begin{lemma}[Boundary exchange]\label{lem:exchange}
+Let $P$ be the hit probability at a proper target $0 < C_0 < T_0$ in a uniform permutation of $h \ge 3$ labels of total mass $T_0$ and maximum multiplicity $m_* = \max_d m_d$. Let $\tau$ denote the fraction of ordered triples $(i, j, k)$ of distinct physical labels satisfying $d_j = d_i + d_k$. Then $\tau \le \frac{m_*}{2(h - 2)}$ and
+\begin{equation}\label{eq:exchange-basic}
+  P \le \frac{1 + \tau}{2 - m_*/h}.
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+Condition on a hit whose prefix set has cardinality $k \in \{1, \dots, h-1\}$ and contains $u_d$ labels of size $d$. Because the last prefix label (position $k$) and the first suffix label (position $k+1$) are chosen independently and uniformly from the prefix and suffix, their part sizes coincide with probability
+\[
+  \frac{\sum_d u_d(m_d - u_d)}{k(h - k)} \le \frac{m_* \bigl(k - \sum_{m_d > 0} u_d^2 / m_d\bigr)}{k(h - k)} \le \frac{m_*(k - k^2/h)}{k(h - k)} = \frac{m_*}{h},
+\]
+where the second step uses Cauchy--Schwarz: $\bigl(\sum_{m_d > 0} u_d^2/m_d\bigr)\bigl(\sum_{m_d > 0} m_d\bigr) \ge k^2$.
+
+Swap the last prefix label and the first suffix label whenever their sizes differ. This changes only the $k$-th partial sum, producing a miss. In a miss let $p$ be the unique step crossing $C_0$, and write $s_i$ for the partial sums. Only swaps at $(p-1,p)$ or $(p,p+1)$ can give a preimage. Both are possible only when the consecutive sizes $(a_0,b_0,c_0)$ at positions $p-1,p,p+1$ satisfy
+\[
+ s_{p-2}+b_0=C_0=s_{p-2}+a_0+c_0.
+\]
+Thus $b_0=a_0+c_0$. For each ordered triple of labels satisfying this relation, each order of the other $h-3$ labels permits at most one insertion of the triple, at partial sum $C_0-b_0$. The fraction of all words that are misses with two preimages is therefore at most $\tau$. Counting swaps now gives $(1-m_*/h)P\le 1-P+\tau$, as required.
+
+Finally, to bound $\tau$, choose the largest label $j$ and the first summand $i$ with $d_i < d_j$ in $\sum_{u < v} m_u m_v = \frac{1}{2}\bigl(h^2 - \sum_d m_d^2\bigr) \le \frac{1}{2} h(h - 1)$ ways (since $\sum_d m_d^2 \ge \sum_d m_d = h$). For each pair $(i, j)$ there are at most $m_{d_j - d_i} \le m_*$ choices for $k$, so $\tau \le \frac{m_* h(h-1)}{2(h)_3} = \frac{m_*}{2(h-2)}$.
+\end{proof}
+
+% ======================================================================
+\section{Parity and diagonal bounds}\label{sec:parity}
+
+In all remaining admissible cases $L$ is odd, so every short cut must contain an odd number of odd parts. By fixing the positions and values of the even parts $\ge 4$ together with the relative order of the $a$ odd parts, only the $M = t + a$ ``free'' slots (twos and odds) remain random: a uniformly random $a$-subset of those $M$ free slots receives the odd parts in their prescribed order, and the $t$ twos occupy the rest. Pooling candidate cut boundaries via total positivity reduces the conditional cut cost to the parity imbalance of hypergeometric sampling without replacement; we then extend two-step diagonal pooling to fixed backgrounds modulo $2$ and $3$.
+
+\subsection{Pooling by total positivity}
+
+\begin{lemma}[One- and two-lane pooling]\label{lem:pooling}
+Let $g_j \colon D \to [0, \infty)$ ($0 \le j \le a$) be nonnegative functions on a finite integer interval $D$ satisfying the $\mathrm{TP}_2$ inequality
+\begin{equation}\label{eq:tp2}
+  g_i(k_2) g_j(k_1) \le g_i(k_1) g_j(k_2) \qquad (0 \le i < j \le a,\ k_1 < k_2 \text{ in } D).
+\end{equation}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item For any index set $J \subseteq \{0, \dots, a\}$, the maximum of $\sum_{j \in J} g_j(x_j)$ over nonincreasing sequences $(x_j)_{j \in J}$ in $D$ is attained at a constant sequence $x_j = X$.
+  \item Suppose $J \subseteq \{1, \dots, a\}$ with $a \in J$ and $K \subseteq \{0, \dots, a-1\}$ with $0 \in K$. Over pairs of nonincreasing sequences $(x_j)_{j \in J}$ and $(y_k)_{k \in K}$ in $D$ satisfying the cross constraint $y_k \ge x_j$ whenever $k \le j$, the maximum of $\sum_{j \in J} g_j(x_j) + \sum_{k \in K} g_k(y_k)$ is attained at constant lanes $x_j = X$ and $y_k = Y$ with $X \le Y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose a feasible maximizer $(x, y)$ (which exists since $D$ is finite). If the first lane $x$ is not constant, take two consecutive maximal constant blocks in $(x_j)_{j \in J}$ at values $U > V$, let $i \in J$ be the last index of the $U$-block, and set $F(w) = \sum_{r \in U\text{-block}} g_r(w)$. Lowering the entire $U$-block to any $w \in [V, U] \cap D$ preserves the nonincreasing order of $x$ and relaxes $y_k \ge x_r$, so optimality gives $F(w) \le F(U)$.
+
+If $F(U) = 0$, lowering the $U$-block to $V$ leaves the objective unchanged (as $F(V) = 0$) and merges the two blocks. If $F(U) > 0$, summing~\eqref{eq:tp2} over $r$ in the $U$-block for any $k > i$ and any $w \in [V, U] \cap D$ yields
+\[
+  F(U) g_k(w) \le F(w) g_k(U) \le F(U) g_k(U) \implies g_k(w) \le g_k(U).
+\]
+Now raise the $V$-block in the first lane and every second-lane entry $y_k \in [V, U)$ to $U$. Any second-lane index $k$ with $y_k < U$ must satisfy $k > i$ (otherwise the cross constraint with $i$ forces $y_k \ge x_i = U$), so $g_k(y_k) \le g_k(U)$. Both lanes stay nonincreasing, all cross constraints persist (for $r$ in the raised $V$-block and $k \le r$, originally $y_k \ge V$, so the updated $y'_k$ is at least $U$), the objective does not decrease, and the block count of the first lane strictly drops. Iterating makes the first lane constant ($x_j = X$); omitting the second lane already proves~(a).
+
+For the second lane in~(b), set $c_D = \min D + \max D$ and define $\tilde{g}_r(w) = g_{a - r}(c_D - w)$. Order-reversal preserves~\eqref{eq:tp2}, turns $(y_k)_{k \in K}$ and $(x_j)_{j \in J}$ into nonincreasing sequences $\tilde{x}_{a-k} = c_D - y_k$ and $\tilde{y}_{a-j} = c_D - x_j$, and translates $y_k \ge x_j$ ($k \le j$) into $\tilde{y}_{a-j} \ge \tilde{x}_{a-k}$ ($a - j \le a - k$). Applying the first-lane moves to $\tilde{x}$ makes $\tilde{x}$ constant ($c_D - Y$); because the second lane $\tilde{y}$ is already constant ($c_D - X$) and each update acts identically on equal entries, $\tilde{y}$ remains constant. Undoing the reversal gives $x_j = X$ and $y_k = Y$, with $X = x_a \le y_0 = Y$ since $0 \le a$.
+\end{proof}
+
+Now fix the positions and sizes of the $b - a$ even parts $\ge 4$ and the relative order of the $a$ odd parts (with ordered heads $r_1, \dots, r_a$). At each proper boundary $k \in \{1, \dots, h - 1\}$, let $u(k)$ count the free slots in $\{1, \dots, k\}$ and let $E(k)$ sum the fixed even heads in $\{1, \dots, k\}$. Put $D_j = \sum_{i=1}^j (2 - r_i)$, $A_j(k) = 2 u(k) + E(k) - D_j$, and $Z = \sum_{i=1}^h z(d_i)$, and define
+\begin{equation}\label{eq:Gj-def}
+  G_j(k) = \frac{\binom{u(k)}{j} \binom{M - u(k)}{a - j}}{\binom{M}{a}} \cdot \frac{h A_j(k)\bigl(Z - A_j(k)\bigr)}{k(h - k) Z}
+\end{equation}
+on the positive support $\{k : j \le u(k) \le M - a + j\}$ of the hypergeometric factor, setting $G_j(k) = 0$ elsewhere. Note that when $j$ of the first $u(k)$ free slots hold odds, $A_j(k)$ is the exact prefix head sum and the second factor in~\eqref{eq:Gj-def} is $C_k(A_j(k)/k, (Z - A_j(k))/(h - k))$.
+
+\begin{lemma}[Total positivity of the physical kernel]\label{lem:tp2}
+Both the hypergeometric factor alone and the full kernel $G_j(k)$ in~\eqref{eq:Gj-def} satisfy~\eqref{eq:tp2} on $\{1, \dots, h - 1\}$. The same holds for raised heads whenever twos keep a strictly larger head than every odd part and all fixed heads are positive.
+\end{lemma}
+
+\begin{proof}
+Where rows $j$ and $j + 1$ are both positive, the adjacent hypergeometric ratio $\frac{a - j}{j + 1} \cdot \frac{u(k) - j}{M - u(k) - a + j + 1}$ is nondecreasing in $u(k)$ and hence in $k$. Writing $A_0 = A_j(k)$, $B_0 = Z - A_0$, and $\delta = 2 - r_{j+1} > 0$, the ratio of the cut-cost factors is $\frac{(A_0 - \delta)(B_0 + \delta)}{A_0 B_0} = (1 - \frac{\delta}{A_0})(1 + \frac{\delta}{B_0})$ (cancelling column-only factors). As $k$ increases, $A_0$ increases weakly and $B_0$ decreases weakly, so both factors increase weakly. Finally, if $G_i(k_2) G_j(k_1) > 0$ with $i < j$ and $k_1 < k_2$, then $j \le u(k_1) \le u(k_2) \le M - a + i$, so every intermediate row $r \in \{i, \dots, j\}$ is strictly positive at both $k_1$ and $k_2$; multiplying the adjacent row-ratio inequalities proves~\eqref{eq:tp2}.
+\end{proof}
+
+For an odd target $0 < C < N/2$, let $B(k)$ be the prefix mass at boundary $k$ when every free slot is provisionally given weight $2$, and let $T_j = \sum_{i=1}^j (d_i - 2)$. An actual hit at boundary $k$ using $j$ odds satisfies $B(k) + T_j = C$. Defining $x_j$ to be the least allowed boundary $k$ with $B(k) \ge C - T_j$ (or the largest allowed boundary if none exists) captures every exact solution and makes $x_j$ nonincreasing in $j$. For the complementary target $N - C > C$, the analogous candidate boundaries $y_k$ satisfy $y_k \ge x_j$ whenever $k \le j$, because $(N - C) - T_k > C - T_j$.
+\begin{itemize}[nosep]
+  \item If $a$ is even, short hits have $j$ odd, and Lemma~\ref{lem:pooling}(a) pools $J = \{1, 3, \dots, a-1\}$ to a single boundary $X$.
+  \item If $a$ is odd, then $N$ is odd and $N - C$ is even, so short hits use $J = \{1, 3, \dots, a\} \ni a$ and long hits use $K = \{0, 2, \dots, a-1\} \ni 0$. Because reversing a uniform word swaps $C$ and $N - C$ while preserving cut costs, averaging over backgrounds and odd orders equates the expected short and long cut costs to half their sum, which Lemma~\ref{lem:pooling}(b) bounds by two pooled columns $X \le Y$.
+\end{itemize}
+
+\subsection{Sign bounds for sampling without replacement}
+
+For $0 \le r, u \le m$, define the normalized Krawtchouk value
+\[
+  R_r^m(u) = \frac{[z^r] (1 - z)^u (1 + z)^{m - u}}{\binom{m}{r}} = \EE\bigl[(-1)^{|S \cap T|}\bigr],
+\]
+where $S$ is a uniform $r$-subset and $T$ is a fixed $u$-subset of $[m]$. Clearly $R_r^m(u) = R_u^m(r)$, and complementation gives
+\begin{equation}\label{eq:R-sym}
+  R_r^m(m - u) = (-1)^r R_r^m(u), \qquad R_{m - r}^m(u) = (-1)^u R_r^m(u).
+\end{equation}
+Furthermore, toggling the membership of each of the $m$ positions of $[m]$ in the fixed $u$-set $T$ in turn reverses $(-1)^{|S \cap T|}$ for the $r$ positions in $S$ and preserves it for the $m - r$ positions outside $S$; taking expectations over $S$ yields the three-term recurrence
+\begin{equation}\label{eq:R-rec}
+  (m - u) R_r^m(u + 1) = (m - 2r) R_r^m(u) - u R_r^m(u - 1).
+\end{equation}
+
+\begin{lemma}\label{lem:krawtchouk-1}
+For $1 \le r, u < m$, we have $|R_r^m(u)| \le |1 - 2r/m|$ if $2r \neq m$, and $|R_r^m(u)| \le \frac{1}{m - 1}$ if $2r = m$ (cf.~\cite[Theorem~1.2]{BCIM18}). Moreover, for $m \ge 7$ and $2 \le r, u \le m - 2$, setting $D_m(r) = \frac{(m - 2r)^2 - m}{(m)_2}$, we have
+\[
+  |R_r^m(u)| \le \max\bigl\{D_m(r),\ c_{m, r, u}\bigr\}, \qquad c_{m, r, u} = \begin{cases}
+    \frac{1}{m + 1} & \text{if } 3 \le r, u \le m - 3, \\
+    \frac{1}{m - 1} & \text{otherwise.}
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Using~\eqref{eq:R-sym} and $R_r^m(u) = R_u^m(r)$, write $|R_r^m(u)| = |S_j|$ where $S_i = R_d^m(i)$ and $1 \le j \le d \le m/2$, with $d = \max(\min(r, m-r), \min(u, m-u))$. Put $v = m - 2d$; then $D_m(d) \le D_m(r)$, and~\eqref{eq:R-rec} reads
+\[
+  S_1 = \frac{v}{m}, \qquad S_2 = D_m(d) = \frac{v^2 - m}{m(m - 1)}, \qquad S_{i+1} = \frac{v S_i - i S_{i-1}}{m - i}.
+\]
+Because $\frac{v + i}{m - i} \le 1$ for all $i \le d$, any uniform magnitude bound on two consecutive indices propagates up to $S_j$. If $v \ge 1$, then $|S_2| \le \frac{v}{m}$ (since $|v^2 - m| \le v(m - 1)$ for $1 \le v \le m - 2$), giving $|S_j| \le \frac{v}{m} \le |1 - \frac{2r}{m}|$; if $v = 0$ ($m$ even), then $S_1 = 0$ and $|S_2| = \frac{1}{m - 1}$, giving $|S_j| \le \frac{1}{m - 1}$ (which is $< \frac{2}{m} \le |1 - \frac{2r}{m}|$ if $2r \neq m$).
+
+For the second bound ($m \ge 7$), $j = 2$ follows immediately from $-\frac{1}{m - 1} \le S_2 \le D_m(r)$. Assume $j \ge 3$ (so $3 \le r, u \le m - 3$) and set $B_* = \max\{D_m(r), \frac{1}{m + 1}\}$. Here $S_3 = \frac{v S_2 - 2 S_1}{m - 2} = \frac{v^3 - (3m - 2)v}{(m)_3} \le (S_2)_+ \le B_*$ (if $S_2 \ge 0$, then $S_1 \ge 0$ and $v \le m - 6 < m - 2$ give $S_3 \le \frac{v}{m - 2} S_2 \le S_2$; if $S_2 < 0$, then $v^2 < m < 3m - 2$ gives $S_3 \le 0$). Maximizing $v(3m - v^2)$ at $v = \sqrt{m}$ bounds $(-S_3)_+$ by $\frac{2\sqrt{m}}{(m - 1)(m - 2)}$, which is at most $\frac{1}{m + 1}$ for $m \ge 10$ (as $\frac{(m-1)(m-2)}{m+1} = m - 4 + \frac{6}{m+1} > 2\sqrt{m}$ at $m = 10$ and grows faster), while for $m = 7, 8, 9$ checking $0 \le v \le m - 6$ ($v \equiv m \pmod{2}$) gives $(-S_3)_+$ at most $\frac{3}{35}, \frac{3}{28}, \frac{2}{21} < \frac{1}{m + 1}$. Thus $|S_3| \le B_*$. If $v \ge 2$, then $S_2 \ge \frac{4 - m}{m(m - 1)} > -\frac{1}{m + 1}$, so $|S_2|, |S_3| \le B_*$ suffices. If $v \in \{0, 1\}$ and $j \ge 4$ (so $m = 2d + v \ge 8$), then $S_4 = \frac{[z^4](1 - z^2)^d(1 + z)^v}{\binom{m}{4}} = \frac{\binom{d}{2}}{\binom{m}{4}} \le \frac{3}{(m - 1)(m - 3)} \le \frac{1}{m + 1}$, so $|S_3|, |S_4| \le B_*$ propagates to $S_j$.
+\end{proof}
+
+Define the parity error
+\[
+  E(m, a) = \begin{cases}
+    -\min_{0 \le u \le m} R_a^m(u) & \text{if $a$ is even,} \\
+    \frac{1}{2} \max_{0 \le u \le v \le m} \bigl(R_a^m(v) - R_a^m(u)\bigr) & \text{if $a$ is odd.}
+  \end{cases}
+\]
+Note that $E(m, a)$ is nonincreasing in $m$: choosing a uniform $d$-subset $U \subseteq [m]$ ($a \le d \le m$) and setting $H(u) = |U \cap [u]|$, sampling $a$ inside $U$ gives $R_a^m(u) = \EE\bigl[R_a^d(H(u))\bigr]$ with $H(u) \le H(v)$ for $u \le v$.
+
+\begin{lemma}\label{lem:krawtchouk-approx}
+For all integers $a \ge 4$ and $m \ge 2a + 2$, we have $E(m, a) \le \frac{1}{m + 1}$.
+\end{lemma}
+
+\begin{proof}
+We construct by induction on $m$ an approximant $(f_k)_{k=0}^m$ to $r_k = R_a^m(k)$ satisfying $|f_k - r_k| \le \frac{1}{m + 1}$ for all $k$, $f_k \ge 0$ and nonincreasing on $0 \le k \le \lfloor m/2 \rfloor$, and $f_{m - k} = (-1)^a f_k$. Such an $f$ immediately implies $E(m, a) \le \frac{1}{m + 1}$: for even $a$, $f_k \ge 0$ everywhere; for odd $a$, $f_k$ is nonincreasing across all of $[0, m]$ (with $f_{m/2} = 0$ if $m$ is even), so $r_v - r_u \le (r_v - f_v) + (f_u - r_u) \le \frac{2}{m + 1}$.
+
+When $v^2 \le m$ with $v = m - 2a \ge 2$ (which covers the base dimensions $m = 2a + 2$ and $2a + 3$ since $a \ge 4$), set $f_0 = 1$, $f_1 = \frac{v}{m}$, and $f_k = 0$ for $2 \le k \le \lfloor m/2 \rfloor$: indeed $-\frac{1}{m + 1} < \frac{4 - m}{m(m-1)} \le r_2 = D_m(a) \le 0$, and Lemma~\ref{lem:krawtchouk-1} gives $|r_k| \le \frac{1}{m + 1}$ for $3 \le k \le m/2$.
+
+For the inductive step from $m \ge 2a + 2$ to $D_0 = m + 2$ with $(D_0 - 2a)^2 > D_0$, sampling $m$ of $D_0$ slots before choosing the $a$-set conditions on how many ($0, 1,$ or $2$) of the first $k$ slots are omitted:
+\[
+  R_a^{D_0}(k) = \frac{(D_0 - k)_2 r_k + 2k(D_0 - k) r_{k-1} + (k)_2 r_{k-2}}{(D_0)_2}.
+\]
+Eliminating $(k)_2 r_{k-2} = k\bigl[(m - 2a)r_{k-1} - (m - k + 1)r_k\bigr]$ via~\eqref{eq:R-rec} for $k \ge 2$ (and using $m r_1 = (m - 2a) r_0$ at $k = 1$) yields
+\[
+  R_a^{D_0}(k) = \alpha_k r_{k-1} + \beta_k r_k, \qquad
+  \alpha_k = \frac{k\bigl(2(D_0 - k) + m - 2a\bigr)}{(D_0)_2},\quad
+  \beta_k = \frac{(D_0 - 2k)(D_0 - 1 - k)}{(D_0)_2}.
+\]
+For $1 \le k \le D_0 / 2$, both $\alpha_k, \beta_k \ge 0$ and $s_k := \alpha_k + \beta_k = 1 - \frac{2ak}{(D_0)_2}$. Put $K = \lceil D_0 / a \rceil \le \lfloor D_0 / 2 \rfloor$ (as $a \ge 4$ and $D_0 \ge 12$), and set $g_k = \alpha_k f_{k-1} + \beta_k f_k$ for $K \le k \le \lfloor D_0 / 2 \rfloor$. On this range $2ak \ge 2D_0$, so
+\[
+  |g_k - R_a^{D_0}(k)| \le \frac{s_k}{m + 1} \le \frac{D_0 - 3}{(D_0 - 1)^2} < \frac{1}{D_0 + 1}.
+\]
+For consecutive indices in this range, $g_k\ge s_k f_k\ge s_{k+1}f_k\ge g_{k+1}$ by monotonicity on the left half. At an even midpoint the last inequality follows directly from $\beta_{D_0/2}=0$. Here $g_{D_0/2}=\alpha_{D_0/2} f_{m/2}$ vanishes for odd $a$. At the last index $j=(D_0-1)/2$ for odd $D_0$, the relation $f_j=(-1)^a f_{j-1}$ gives $g_j\le s_j f_{j-1}$, and $\alpha_j>\beta_j$ gives $g_j\ge0$. Thus $g$ is nonnegative and nonincreasing on the stated range.
+
+To join the left edge $0 \le k < K$ (where $ak \le D_0 - 1$), conditioning on slot $k + 1$ gives $R_a^{D_0}(k) - R_a^{D_0}(k + 1) = \frac{2a}{D_0} R_{a-1}^{D_0 - 1}(k)$. This difference is nonnegative for $0 \le k < K$: for $k = 0, 1, 2$ it follows from $1 > 0$, $D_0 - 2a + 1 > 0$, and $(D_0 - 2a + 1)^2 > D_0 - 1$; for $k \ge 3$, setting $M_1 = D_0 - 1$ and $b_1 = a - 1 \ge 3$ (so $(b_1 + 1)k \le M_1$), in $[z^{b_1}](1 - z^2)^k(1 + z)^{M_1 - 2k}$ the ratio of consecutive absolute terms is at most the first ratio $\frac{k b_1(b_1 - 1)}{(M_1 - 2k - b_1 + 1)(M_1 - 2k - b_1 + 2)} \le 1$, since $(M_1 - 2k - b_1 + 1)(M_1 - 2k - b_1 + 2) \ge (b_1 - 1)(k - 1)\bigl[(b_1 - 1)(k - 1) + 1\bigr] \ge (b_1 - 1)\cdot \frac{2k}{3} \cdot \frac{3b_1}{2} = k b_1(b_1 - 1)$. Hence $R_a^{D_0}(k) \ge R_a^{D_0}(K)$ for $0 \le k < K$. Defining $g_k = \max\{R_a^{D_0}(k), g_K\}$ on $0 \le k < K$ preserves monotonicity and satisfies $0 \le g_k - R_a^{D_0}(k) \le \max\{0, g_K - R_a^{D_0}(K)\} \le \frac{1}{D_0 + 1}$. Reflecting by $g_{D_0 - k} = (-1)^a g_k$ completes the induction.
+\end{proof}
+
+\subsection{Endpoint estimates when twos are frequent}
+
+When we raise every head weight $z(d_i)$ to $\tilde{z}(d_i) = \max\{A, z(d_i)\} = A + \delta_i$ at a chosen baseline $A > 1$, where $\delta_i = (z(d_i) - A)_+$ and $\bar{\delta} = \frac{1}{h} \sum_{i=1}^h \delta_i$, monotonicity of $C_k$ (Proposition~\ref{prop:cut-cost}(b)) ensures that $Q$ can only increase. Conditioned on any hitting prefix $I$ of length $k$, the first label of $I$ (the first label of the word) and the last label of $I^c$ (the last label of the word) are independent uniform samples from $I$ and $I^c$, while the raised side means $U, W$ have overall mean $\tilde{\mu} = A + \bar{\delta}$. Thus $U W = \tilde{\mu} C_k(U, W)$ gives the product expectation bound
+\begin{equation}\label{eq:endpoint-product}
+  (A + \bar{\delta}) Q \le \EE\bigl[\ind_{\mathrm{hit}} (A + \delta_{\mathrm{first}})(A + \delta_{\mathrm{last}})\bigr],
+\end{equation}
+whereas~\eqref{eq:Ck-linear} gives $C_k(U, W) \le (1 - \frac{k}{h})U + \frac{k}{h}W = U + W - \tilde{\mu} = \EE\bigl[(A - \bar{\delta}) + \delta_{\mathrm{first}} + \delta_{\mathrm{last}} \mid I\bigr]$, and hence
+\begin{equation}\label{eq:endpoint-linear-exp}
+  Q \le \EE\bigl[\ind_{\mathrm{hit}}\bigl((A - \bar{\delta}) + \delta_{\mathrm{first}} + \delta_{\mathrm{last}}\bigr)\bigr].
+\end{equation}
+
+In particular, raising every non-two head to $A = 3/2$ (leaving twos at $A + 1/2 = 2$) and putting $y = \frac{t}{2h}$, if $I_1, I_2$ indicate twos at the first and last positions then $(A + \frac{1}{2}I_1)(A + \frac{1}{2}I_2) = A^2 + \frac{A}{2}(I_1 + I_2) + \frac{1}{4} I_1 I_2$. Thus if $P_i$ bounds the residual hit probability after prescribing twos at $i \in \{0, 1, 2\}$ ends and deleting them (shifting the corresponding target by $2$), then~\eqref{eq:endpoint-product} gives
+\begin{equation}\label{eq:two-endpoint}
+  Q \le \frac{A^2 P_0 + 2 A y P_1 + \frac{(t)_2}{4(h)_2} P_2}{A + y}.
+\end{equation}
+We will also use~\eqref{eq:two-endpoint} after fixing the relative order of the $b$ non-twos, with the middle term written as $Ay(P_{1,\mathrm L}+P_{1,\mathrm R})$ for the two choices of end. To see why this is valid, condition on a feasible pair of prefix counts. The positions of the twos on the two sides are then independent and uniform. Since all raised non-two heads equal $A$, the conditional endpoint expectations still equal the raised side means.
+
+\begin{theorem}\label{thm:t-ge-a}
+Suppose $n \ge 3$, $L \ge 11$ is odd, and $\lambda \vdash N$ has no ones and satisfies $t \ge a \ge 4$. Then $[e_\lambda] X_S > 0$.
+\end{theorem}
+
+\begin{proof}
+After deleting $i \in \{0, 1, 2\}$ endpoint twos, the short target ($L$ or $L - 2 \ge 9$) remains positive, odd, and strictly less than the long target ($R$ or $R - 2$). Applying Lemma~\ref{lem:pooling} to the hypergeometric factor alone in~\eqref{eq:Gj-def} on the $m = M - i$ surviving free slots gives odd-parity sum $\frac{1 - R_a^m(u)}{2}$ (for even $a$) and two-lane sum $1 + \frac{R_a^m(v) - R_a^m(u)}{2}$ with $u \le v$ (for odd $a$, halved on averaging by reversal of the uniform residual word). Thus $P_i \le \frac{1 + E_i}{2}$ where $E_i = E(M - i, a)$.
+
+Using $\frac{(t)_2}{4(h)_2} \le y^2$ and $\frac{A + y}{2} = 1 - \frac{h - t}{4h} \le 1 - \frac{a}{4M}$ (since $h \ge M = t + a$) in~\eqref{eq:two-endpoint}, with $p = \frac{y}{A + y} = \frac{t}{3h + t}$, we obtain
+\begin{equation}\label{eq:Q-Ebar}
+  Q \le \Bigl(1 - \frac{a}{4M}\Bigr)(1 + \bar{E}), \qquad \bar{E} = (1 - p)^2 E_0 + 2p(1 - p) E_1 + p^2 E_2.
+\end{equation}
+Thus $Q < 1$ holds whenever $\bar{E} < \frac{a}{4M - a}$.
+
+\smallskip
+\noindent\emph{Case $t \ge a + 1$ ($M \ge 2a + 1$).}
+Because $R_a^m(0) = 1$ and $R_a^m(m) = (-1)^a$, the extrema defining $E(m, a)$ always occur at interior points $1 \le u \le m - 1$; hence Lemma~\ref{lem:krawtchouk-1} gives $E(m, a) \le \frac{1}{2a - 1}, \frac{1}{2a - 1}, \frac{1}{2a + 1}$ for $m = 2a - 1, 2a, 2a + 1$, while Lemma~\ref{lem:krawtchouk-approx} gives $E(m, a) \le \frac{1}{m + 1}$ for $m \ge 2a + 2$. Consequently, for every $M \ge 2a + 1$, we have $E_0 \le \frac{1}{M}$, $E_1 \le \frac{1}{M - 2}$, and $E_2 \le \frac{1}{M - 3}$. Since $4p \le \frac{4(M - a)}{4M - a} \le \frac{M - 4}{M - 1}$ (as $a \ge 4$), we deduce
+\[
+  \bar{E} - \frac{1}{M} \le \frac{4p(1 - p)}{M(M - 2)} + \frac{3p^2}{M(M - 3)} \le \frac{4p}{M(M - 3)} < \frac{1}{M(M - 1)},
+\]
+whence $\bar{E} < \frac{1}{M - 1} \le \frac{a}{4M - a}$ for all $a \ge 4$.
+
+\smallskip
+\noindent\emph{Case $t = a$ ($M = 2a$).}
+Rewriting the right-hand side of~\eqref{eq:two-endpoint} as $A P_0 + \frac{y}{A + y}\bigl[A(2P_1 - P_0) + \frac{t - 1}{2(h - 1)} P_2\bigr]$ shows that for $P_0 \le P_1 \le P_2$ it strictly decreases in $h \ge M$. At $h = M = 2a$, Lemma~\ref{lem:krawtchouk-1} gives $E_0, E_1 \le \frac{1}{2a - 1}$ ($P_0, P_1 \le \frac{a}{2a - 1}$) and $E_2 = E(2a - 2, a) \le \frac{1}{a - 1}$ ($P_2 \le \frac{a}{2(a - 1)}$); with $y = \frac{1}{4}$ and $\frac{(t)_2}{4(h)_2} = \frac{a - 1}{8(2a - 1)}$, \eqref{eq:two-endpoint} evaluates to
+\[
+  Q \le \frac{(9/4 + 3/4)\frac{a}{2a - 1} + \frac{a}{16(2a - 1)}}{7/4} = \frac{7a}{4(2a - 1)}.
+\]
+This is $< 1$ for $a \ge 5$, and strictly $< 1$ for $a = 4$ whenever $h > 8$. If $a = t = 4$ and $h = 8$, then $N \ge 45 > 20 = 4 \cdot 3 + 4 \cdot 2$ forces some odd part to exceed $3$, so raising its head to $3/2$ strictly increases every cut cost (Proposition~\ref{prop:cut-cost}(b)), giving $Q < 1$ (or $Q = 0$ if no cut exists).
+\end{proof}
+
+\begin{theorem}\label{thm:t-lt-a}
+Suppose $n \ge 3$, $L \ge 11$ is odd, and all parts of $\lambda \vdash N$ lie in $[2, L+1] \setminus \{L\}$. If $3 \le t < a$ and $t/h \ge 2/7$, then $Q \le 1$.
+\end{theorem}
+
+\begin{proof}
+Put $l = 2/7$, $M = t + a \ge 7$, $\theta = t/M \in [l, 1/2)$, and $A = 3/2$. Fix the even background ($\ge 4$) and the relative order of the $a$ odds, and apply Lemma~\ref{lem:pooling} to the \emph{actual-head} physical kernel $G_j(k)$ of~\eqref{eq:Gj-def} (which satisfies~\eqref{eq:tp2} by Lemma~\ref{lem:tp2}) on the reindexed subset $D_{\mathrm{act}} \subseteq \{1, \dots, h - 1\}$ of boundaries at which at least one assignment of the $M$ free slots hits either $L$ or $R$ (if $D_{\mathrm{act}} = \emptyset$, the conditional cost is $0$). Taking generalized inverses within $D_{\mathrm{act}}$ preserves all true hits and both lane orders; moreover, since neither $L$ nor $R$ is a single part, every boundary $k \in D_{\mathrm{act}}$ satisfies $2 \le k \le h - 2$.
+
+After pooling, each column sum is an expectation of $\ind_{\mathrm{parity}}\, C_k(X, Y)$ at a fixed boundary $k \in D_{\mathrm{act}}$ using the actual side means $X, Y$, which we bound via monotonicity of $C_k$ (Proposition~\ref{prop:cut-cost}(b)) and~\eqref{eq:Ck-linear}. First consider an interior free-slot count $2 \le v \le M - 2$ on a side. Here (and only here) we raise odd heads pointwise to $A = 3/2$; since fixed even non-twos have actual head $\le 4/3 < A$, that side's raised mean is bounded pointwise by the raised mean over its $v$ free slots alone. Selecting one slot uniformly among those $v$ free slots gives raised head $A + \frac{1}{2} I_{\{2\}}$, and conditioning on $I_{\{2\}} = 1$ (probability $\theta$) leaves all $a$ odds uniformly distributed among the remaining $M - 1$ free slots. Since $\ind_{\mathrm{parity}} = \frac{1}{2}(1 \pm \sigma)$ where $\sigma = (-1)^{\#\text{odds}}$, the expected side mean on either required parity is at most
+\[
+  F_v = \frac{1}{2}\Bigl\{A + \frac{\theta}{2} + \Bigl|A R_a^M(v) + \frac{\theta}{2} R_a^{M - 1}(v - 1)\Bigr|\Bigr\}.
+\]
+By~\eqref{eq:R-sym}, $|R_a^M(v)| = |R_t^M(v)|$. Setting $D_* = D_M(t) = 1 - \frac{4 M \theta(1 - \theta)}{M - 1} \ge -\frac{1}{M}$ (as $M - 2t \ge 1$), Lemma~\ref{lem:krawtchouk-1} bounds $|R_t^M(v)|$ for all $2 \le v \le M - 2$ by $V_* = \max\{D_*, 1/M\}$ (directly from $|R_t^M(2)| = |D_*|$ at $v \in \{2, M - 2\}$, and via $c_{M, t, v} = \frac{1}{M + 1} < \frac{1}{M}$ for $3 \le v \le M - 3$ since $3 \le t \le M - 4$), and bounds $|R_a^{M-1}(v - 1)|$ by $\frac{2a - (M - 1)}{M - 1} = \frac{M(1 - 2\theta) + 1}{M - 1}$. Since $\frac{\theta}{2}\bigl(1 + \frac{M(1 - 2\theta) + 1}{M - 1}\bigr) = \frac{M \theta(1 - \theta)}{M - 1}$, we get
+\[
+  2 F_v \le A + A V_* + \frac{M \theta(1 - \theta)}{M - 1}.
+\]
+If $V_* = D_*$, then $2 F_v \le 3 - \frac{5 M \theta(1 - \theta)}{M - 1} < 2$ because $\theta(1 - \theta) \ge \frac{2}{7}\cdot\frac{5}{7} = \frac{10}{49} > \frac{1}{5}$. If $V_* = \frac{1}{M}$, then $4 M^2 \theta(1 - \theta) = M^2 - (M - 2t)^2 \le M^2 - 1$ gives $2 F_v \le \frac{3}{2} + \frac{3}{2M} + \frac{M + 1}{4M} = \frac{7(M + 1)}{4M} \le 2$ for $M \ge 7$. Thus $F_v \le 1$ on both sides whenever $2 \le v \le M - 2$, so their convex combination~\eqref{eq:Ck-linear} is at most $1$.
+
+Next suppose a side of length $k \ge 2$ has a single free slot ($v = 1$), retaining the actual heads on that side. If the required parity selects a $2$ (probability $\theta$), the expected price is at most $2\theta < 1$. If it selects an odd (probability $1 - \theta$), that slot holds the first or last prescribed odd; because some assignment realizes a cut ($L$ or $R$) at this boundary and replacing a $2$ by that odd only increases mass, this side's actual mass with the odd is at least $L \ge 11$. Its actual mean is therefore at most $B_1 = \frac{25}{18}$ (at $k = 2$, convexity of $z$ on $[3, \infty)$ gives $\le \frac{1}{2}(z(3) + z(8)) = \frac{37}{28} < \frac{25}{18}$; at $k \ge 3$, $\frac{3/2 + (k-1)(4/3)}{k} = \frac{4}{3} + \frac{1}{6k} \le \frac{25}{18}$), while the opposite side holds all $t$ twos among $\ge M - 1$ slots and has actual mean at most $Y_1 = A + \frac{t}{2(M - 1)}$. Since $k - 1 \ge 1$ slots on the $v = 1$ side are fixed, $h - M \ge 1$, $k \le h - M + 1 \le 2(h - M)$, and $l \le \frac{t}{h} = \frac{\theta M}{h}$ gives $\frac{k}{h} \le \frac{2(\theta - l)}{\theta}$. Moreover, for $M \ge 7$ and $\theta \ge l = 2/7$,
+\[
+  \frac{2(1 - \theta)(Y_1 - B_1)}{\theta} = 2(1 - \theta)\Bigl(\frac{1}{9\theta} + \frac{M}{2(M - 1)}\Bigr) \le 2(1 - l)\Bigl(\frac{1}{9l} + \frac{7}{12}\Bigr) = \frac{25}{18} = B_1,
+\]
+so the expected cut price is at most $(1 - \theta)\bigl[B_1 + \frac{k}{h}(Y_1 - B_1)\bigr] \le (1 - \theta)B_1 + (\theta - l)B_1 = (1 - l)B_1 = \frac{125}{126} < 1$.
+
+Finally, for boundary lanes $v \in \{0, M\}$: if $a$ is even, neither $0$ nor $a$ is odd, so the short odd column vanishes; if $a$ is odd, the short odd column vanishes at $v_1 = 0$ and the long even column vanishes at $v_2 = M$, so for every pair $0 \le v_1 \le v_2 \le M$ with $\{v_1, v_2\} \cap \{0, M\} \neq \emptyset$, either one lane vanishes while the other is an interior lane ($\le 1$), or $v_1 = v_2 \in \{0, M\}$ (one lane vanishes and the other is $\le 2$), or $(v_1, v_2) = (0, M)$ (both vanish). In every case the average is at most $1$.
+\end{proof}
+
+\begin{corollary}\label{cor:parity}
+At a minimal admissible failure $(n, L)$, any partition $\lambda\vdash N$ without ones with $[e_\lambda] X_S < 0$ satisfies $a \ge 3$, $a > t$, and, whenever $t \ge 3$, $t/h < 2/7$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:circular} and Lemmas~\ref{lem:descent}--\ref{lem:length-bounds}, $n \ge 3$, $L \ge 11$ is odd, $h \ge 7$, all parts lie in $[2, L+1] \setminus \{L\}$, and $\lambda$ has three disjoint $L$-subsets, each needing an odd part ($a \ge 3$). When $a \ge 4$, Theorem~\ref{thm:t-ge-a} forces $a > t$.
+
+Suppose $a = 3$ and $t \ge 3$. By Lemma~\ref{lem:krawtchouk-1}, $R_3^m(u) = -\frac{g(m - 2u)}{(m)_3}$ with $g(v) = (3m - 2)v - v^3$. Since $g(v + 2) - g(v) = 6[m - 1 - (v + 1)^2]$, the maximum of $g(v)$ over nonnegative $v \equiv m \pmod{2}$ is attained at a nearest such integer to $\sqrt{m - 1}$, and as $u$ runs from $0$ to $m$, $R_3^m(u)$ falls from $1$ to $-g(v_*)/(m)_3$, rises to $+g(v_*)/(m)_3$, and falls to $-1$; thus $E(m, 3) = \frac{g(v_*)}{(m)_3} \le \frac{2[(3m - 2)/3]^{3/2}}{(m)_3} < \frac{2\sqrt{m}}{(m - 1)(m - 2)}$. In~\eqref{eq:Q-Ebar}, for $m = t + 1 \ge 14$ ($t \ge 13$) we have
+\[
+  \bar{E} \le E(m, 3) < \frac{2\sqrt{m}}{(m - 1)(m - 2)} < \frac{3}{4m + 5} = \frac{3}{4M - 3},
+\]
+because $4m(4m + 5)^2 < 9(m - 1)^2(m - 2)^2$ holds at $m = 14$ ($208376 < 219024$) and $\frac{\sqrt{m}(4m + 5)}{(m - 1)(m - 2)} = \frac{1}{\sqrt{m} - 2/\sqrt{m}}\bigl(4 + \frac{9}{m - 1}\bigr)$ strictly decreases for $m > 2$. For $3 \le t \le 12$, we compute $\bigl(E(m, 3)\bigr)_{m=4}^{13} = \bigl(\frac{1}{2}, \frac{1}{5}, \frac{1}{5}, \frac{1}{7}, \frac{3}{28}, \frac{2}{21}, \frac{1}{15}, \frac{1}{15}, \frac{3}{55}, \frac{7}{143}\bigr)$:
+\begin{itemize}[nosep]
+  \item for $t \in \{11, 12\}$ ($m \in \{12, 13\}$), $\bar{E} \le E(m, 3)$ gives $\frac{3}{55} < \frac{3}{53}$ and $\frac{7}{143} < \frac{1}{19} = \frac{3}{57}$;
+  \item for $7 \le t \le 10$, since $E(m, 3)$ is nonincreasing in $m$ and $p = \frac{t}{3h + t} \le \frac{t}{4t + 9} < \frac{1}{4}$, $\bar{E}$ in~\eqref{eq:Q-Ebar} increases in $p$ to at most $\frac{9 E(t+3, 3) + 6 E(t+2, 3) + E(t+1, 3)}{16}$, yielding $\frac{179}{2240} < \frac{3}{37}$, $\frac{23}{336} < \frac{3}{41}$, $\frac{79}{1320} < \frac{1}{15}$, and $\frac{179}{3432} < \frac{3}{49}$ ($= \frac{3}{4M - 3}$);
+  \item for $3 \le t \le 6$, substituting $P_i = \frac{1 + E(t + 3 - i, 3)}{2}$ into~\eqref{eq:two-endpoint} (decreasing in $h$) yields $Q \le \frac{1599}{1600}, \frac{4311}{4340}, \frac{3555}{3584}$ at $h = 9$ for $t = 3, 4, 5$, and $Q \le \frac{2987}{3024}$ at $h = 10$ for $t = 6$.
+\end{itemize}
+
+The only remaining $(h, t)$ with $a = 3, t \ge 3$ satisfy $h \in \{7, 8\}$ or $(h, t) = (9, 6)$. Because $L$ is odd and $L \notin \lambda$, every odd part is at most $L - 2$; thus if $b = h - t = 3$ (all non-twos are odd, including $(9, 6)$), the total mass is at most $3(L - 2) + 2t \le 3L + 6 < 4L + 1 \le N$, impossible. Otherwise $h \le 8$ and $b \ge 4$, so $t \in \{3, 4\}$ and $(h, t) \in \{(7, 3), (8, 4), (8, 3)\}$. Here $2(L + 1) + 2t \le 2L + 10 < 3L + 1 \le R$, so every long side needs at least three non-twos, forcing every short hit to use a single odd label $d$ and at most $b - 4$ even non-twos. Put $u_0 = (L - d)/2 \ge 1$: for $b = 4$ ($(7, 3)$ or $(8, 4)$), each odd contributes $\binom{t}{u_0}/\binom{h}{u_0 + 1} \le \frac{1}{7}$ ($P \le \frac{3}{7} < \frac{1}{2}$); for $b = 5$ ($(8, 3)$), if $u_0 = 1$ only $\{d, 2\}$ is possible (probability $\frac{3}{28}$), while if $u_0 \ge 2$ the hit uses either $0$ even non-twos ($\le \frac{3}{56}$) or $1$ of the two even non-twos ($\le \max_{0 \le v \le 3} \binom{3}{v}/\binom{8}{v+2} = \frac{3}{56}$ each), giving $\le \frac{9}{56}$ per odd and $P \le \frac{27}{56} < \frac{1}{2}$. Even at cut cost $2$, $Q \le 2P < 1$.
+
+Hence $a > t$ always, and Theorem~\ref{thm:t-lt-a} then forces $t/h < 2/7$ whenever $t \ge 3$.
+\end{proof}
+
+We conclude this subsection with reusable closed-form endpoint bounds at $A = 5/4$ and $A = 3/2$.
+
+\begin{lemma}[Two endpoint estimates]\label{lem:endpoint}
+Assume $h\ge7$ and $L,R>4$. Write $c=m_3/h$, $u=m_4/h$, $w=x+u$ and $s=\max(w,c)$. Let $P\le\bar P\le1$. Then
+\begin{equation}\label{eq:Q-32}
+ Q\le Q_{3/2}(x,\bar P):=\frac{9\bar P+3x+4x^2}{6+2x}.
+\end{equation}
+If $x\le X\le s\le2/5$, $X\le1/3$ and $\bar P\le4/5$, then
+\begin{align}
+ Q&\le F(s,X,\bar P),\label{eq:linear-endpoint}\\
+ F(s,X,p)&=\tfrac54p+\tfrac{2X+s}{3}(1-p)
+  +\tfrac34 X^2+\tfrac14s^2+\tfrac1{12}(s-X)^2+\tfrac1{12}(s-X)X^2.\nonumber
+\end{align}
+Both estimates increase with the probability bound and the density parameters in their stated ranges. In the second estimate, $s$ can be any upper bound on $\max(w,c)$ satisfying the displayed restrictions. For fixed $X$ and nonincreasing affine $p(s)$, $F(s,X,p(s))$ is convex in $s$.
+\end{lemma}
+
+\begin{proof}
+Fix one label of size $j\in\{2,3,4\}$. Placing it first or last, then deleting it, leaves a uniform order of the same $h-1$ labels. The two targets are $L-j$ and $L$. The sum of their hit probabilities is at most one plus the probability of hitting both. In the intersection the intervening block has mass $j$. A single label gives at most $(m_j-1)/(h-1)\le m_j/h$, since deleting that label leaves at most one insertion point. For $j=4$ we must also allow $(2,2)$, contributing at most $(t)_2/(h-1)_2\le x^2$ when $x\le1/3$, by $x(3-2/h)\le1$.
+
+At baseline $3/2$ only twos are charged. For the indicators $I_1,I_2$ in~\eqref{eq:two-endpoint}, the preceding bound gives $\EE[\ind_{\rm hit}(I_1+I_2)]\le x+x^2$, and $\EE[I_1I_2]\le x^2$. Substitution in~\eqref{eq:endpoint-product} gives~\eqref{eq:Q-32}, increasing in $x$ since the derivative has numerator $18(1-\bar P)+48x+8x^2$.
+
+At baseline $5/4$ the three excesses are $3/4,1/4,1/12$. Summing the same bounds in~\eqref{eq:endpoint-linear-exp} gives
+\[
+ Q\le\tfrac54\bar P+
+ (\tfrac34x+\tfrac14c+\tfrac1{12}u)(1-\bar P)
+ +\tfrac34x^2+\tfrac14c^2+\tfrac1{12}u^2+\tfrac1{12}ux^2.
+\]
+Increasing $c$ to $s$ and $u$ to $s-x$ gives $F(s,x,\bar P)$. Its derivative in $x$ is at least
+$\tfrac23(1-\bar P)-s/6+3x/2-x^2/12>0$, so we may replace $x$ by $X$. The other monotonicities follow directly. The second derivative in $s$ after substituting $p(s)$ is $2(1-p'(s))/3>0$.
+\end{proof}
+
+\subsection{Diagonal bounds modulo \texorpdfstring{$2$}{2} and \texorpdfstring{$3$}{3}}
+
+The parity pooling of Lemma~\ref{lem:pooling} fixes only the even parts $\ge 4$. When parts of size $4$ or $3$ are also numerous, we can instead group $\{2, 4\}$ (modulo $2$) or $\{3\}$ (modulo $3$) into a foreground class $F$ and pool candidate cuts in two steps directly inside the hypergeometric shuffle kernel.
+
+\begin{lemma}[Fixed-background diagonal pooling]\label{lem:diag-pool}
+Partition the $h$ physical labels of $\lambda \vdash N$ into three classes $F, O, B$ of cardinalities $m_s = |F| \ge 2$, $q = |O| \ge 2$, and $m_B = |B| \ge 0$, such that $M := m_s + q = h - m_B \ge 7$. Assume that every hitting prefix of mass $L$ has length $2 \le k \le h - 4$, uses at least one label of $O$, and satisfies the following spacing property: at every fixed placement and assignment of $B$ and fixed internal orders of $F$ and $O$, when the feasible pairs $(v_i, j_i) \in \{0, \dots, m_s\} \times \{1, \dots, q\}$ of $(F, O)$-counts hitting $L$ are listed in strictly increasing order of $j_i$, we have $j_{i+1} - j_i \ge 2$ and $v_i - v_{i+1} \ge 2$. Set
+\[
+  P_2(M, q) = \frac{1}{2}\Bigl(1 + \max\Bigl\{D_M(q),\ \frac{1}{M - 1}\Bigr\}\Bigr), \qquad
+  q_2 = 1 - \frac{(M)_2}{(h)_2}, \qquad
+  q_{\ge 3/4} = \frac{4(m_B)_3 M + (m_B)_4}{(h)_4}.
+\]
+Then for every $\tilde{P}_2 \in [P_2(M, q), 1]$, the hit probability $P$ satisfies
+\begin{align}
+  P &\le P_{\mathrm{diag}}(h, m_s, q, m_B) := \min\Bigl\{1,\ P_2(M, q) + q_2\Bigl(\frac{q}{M} - P_2(M, q)\Bigr)_+ + q_{\ge 3/4}\bigl(1 - P_2(M, q)\bigr)\Bigr\} \label{eq:diag-discrete} \\
+  P &\le \tilde{P}_2 + 2 f_B \Bigl(\frac{q}{M} - \tilde{P}_2\Bigr)_+ + 4 f_B^3 (1 - \tilde{P}_2), \qquad f_B := \frac{m_B}{h}. \label{eq:diag-cont}
+\end{align}
+Furthermore, whenever $n \ge 3$, $L \ge 11$, $\gcd(L, n!) = 1$, all parts of $\lambda$ lie in $[2, L+1] \setminus \{L\}$, and every long side of mass $R$ contains at least four labels, the hypotheses hold for both:
+\begin{enumerate}[label=(\roman*), nosep]
+  \item \emph{Modulo $2$:} $F$ consists of parts in $\{2, 4\}$ ($m_s = m_2 + m_4$), $O$ consists of odd parts ($q = a$), and $B$ consists of even parts $\ge 6$, whenever $m_s, q \ge 2$ and $M \ge 7$;
+  \item \emph{Modulo $3$:} $F$ consists of parts equal to $3$ ($m_s = m_3$), $O$ consists of parts not divisible by $3$, and $B$ consists of multiples of $3$ of size $\ge 6$, whenever $m_s, q \ge 2$ and $M \ge 7$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Condition on the set of positions occupied by $B$, the values at those positions, and the internal orders of $F$ and $O$; the $M$ remaining free slots are shuffled uniformly between $F$ and $O$ with kernel $K(v, j) = \binom{v+j}{j}\binom{M-v-j}{q-j}/\binom{M}{q}$. Let $\mathcal{F} = \{(v_i, j_i)\}_{i=0}^{r-1}$ be the feasible $(F, O)$-pairs listed in increasing order of $j_i$. If $r = 0$, the conditional hit probability is $0$.
+
+Suppose first that $r \ge 2$. As noted in Step~1 of Lemma~\ref{lem:renewal}, every row and column of $K$ is unimodal with leftmost modes $\mu_{\mathrm{row}}(j)$ and $\mu_{\mathrm{col}}(v)$ nondecreasing in $j$ and $v$. Because $v_i - v_{i+1} \ge 2$, the sequence $v_i + 2i$ is nonincreasing while $\mu_{\mathrm{row}}(j_i) + 2i$ is nondecreasing, so there is an integer $x_*$ between $v_i + 2i$ and $\mu_{\mathrm{row}}(j_i) + 2i$ for all $i$, giving $0 \le x_* - 2i \le m_s$ and $K(x_* - 2i, j_i) \ge K(v_i, j_i)$. Next, $j_{i+1} - j_i \ge 2$ makes $j_i - 2i$ nondecreasing while $\mu_{\mathrm{col}}(x_* - 2i) - 2i$ is nonincreasing, so choosing an integer $y_*$ between them gives $0 \le y_* + 2i \le q$ and $K(x_* - 2i, y_* + 2i) \ge K(x_* - 2i, j_i)$. The pooled cells $(x_* - 2i, y_* + 2i)$ are distinct, share the parity $j \equiv y_* \pmod{2}$, and all lie on $v + j = u_* := x_* + y_*$. Since $r \ge 2$, both $(x_*, y_*)$ and $(x_* - 2, y_* + 2)$ lie in $[0, m_s] \times [0, q]$, forcing $x_* \ge 2$ and $y_* \le q - 2$, so $2 \le u_* \le m_s + q - 2 = M - 2$. Summing $K(u_* - j, j)$ over all $j \equiv y_* \pmod{2}$ yields $\frac{1 \pm R_q^M(u_*)}{2} \le P_2(M, q) \le \tilde{P}_2$ by Lemma~\ref{lem:krawtchouk-1} (as $M \ge 7$ and $2 \le q, u_* \le M - 2$).
+
+Now let $E_1$ be the event (depending only on $B$'s positions) that at least $1$ of the first $2$ slots of $\{1, \dots, h\}$ lies in $B$, and let $E_3$ be the event that at least $3$ of the last $4$ slots lie in $B$, so $\PP(E_1) = q_2$ and $\PP(E_3) = q_{\ge 3/4}$. When $r = 1$, write $\mathcal{F} = \{(v_0, j_0)\}$ with $j_0 \ge 1$ and $u_0 = v_0 + j_0 \ge 1$:
+\begin{itemize}[nosep]
+  \item On $(E_1 \cup E_3)^c$, both initial slots are free (so $k \ge 2$ forces $u_0 \ge 2$) and at least $2$ of the last $4$ slots are free (so $k \le h - 4$ forces $M - u_0 \ge 2$); hence $2 \le u_0 \le M - 2$ and $K(v_0, j_0) \le P_2(M, q) \le \tilde{P}_2$.
+  \item On $E_1 \setminus E_3$, we still have $u_0 \le M - 2$; if $u_0 \ge 2$ then $K(v_0, j_0) \le \tilde{P}_2$, whereas if $u_0 = 1$ then $(v_0, j_0) = (0, 1)$ gives $K(0, 1) = q/M \le \tilde{P}_2 + (q/M - \tilde{P}_2)_+$.
+  \item On $E_3$, the conditional hit probability is at most $1 = \tilde{P}_2 + (1 - \tilde{P}_2)$.
+\end{itemize}
+Taking expectations over the placement of $B$ (using $\PP(E_1 \setminus E_3) \le q_2$) gives $P \le \tilde{P}_2 + q_2(q/M - \tilde{P}_2)_+ + q_{\ge 3/4}(1 - \tilde{P}_2)$, which yields~\eqref{eq:diag-discrete} at $\tilde{P}_2 = P_2(M, q)$. By the union bound over the first two positions, $q_2 \le 2 f_B$; for $m_B \ge 3$, factoring $q_{\ge 3/4} = \frac{m_B}{h}\frac{m_B - 1}{h - 1}\frac{m_B - 2}{h - 2}\bigl(4 - \frac{3(m_B - 3)}{h - 3}\bigr) \le 4 f_B^3$ (and $q_{\ge 3/4} = 0 \le 4 f_B^3$ for $m_B \le 2$) proves~\eqref{eq:diag-cont}.
+
+Finally, under the stated admissibility and cut-length hypotheses, $2 \nmid L$ and $3 \nmid L$ (as $n \ge 3$ and $\gcd(L, n!) = 1$), and $L \notin \lambda$ forces $2 \le k \le h - 4$. In~(i), $F \cup B$ is even and $O$ is odd, so every hit has odd $j \ge 1$ ($j_{i+1} - j_i \ge 2$). If $v_i - v_{i+1} \le 1$, then $v_{i+1} + j_{i+1} \ge v_i + j_i + 1$ forces a strictly longer cut boundary $k_{i+1} > k_i$ (adding $\ge 0$ mass from $B$), adds at least two odd parts ($\ge 6$), and drops at most one part of $F$ ($\le 4$), strictly increasing prefix mass by at least $2$, impossible. In~(ii), $F \cup B$ consists of multiples of $3$ and $O$ of nonmultiples ($\ge 2$); since $3 \nmid L$, $j_i \ge 1$, and consecutive $O$-ranks cannot share residue $L \pmod{3}$ ($j_{i+1} - j_i \ge 2$). If $v_i - v_{i+1} \le 1$, then $k_{i+1} > k_i$ adds at least two parts of $O$ ($\ge 4$) and drops at most one $3$, increasing mass by at least $1$, again impossible.
+\end{proof}
+
+
+% ======================================================================
+\section{Sparse twos and modal multiplicity}\label{sec:sparse}
+
+Throughout this section assume $n\ge3$, $L\ge11$, $\gcd(L,n!)=1$, all parts lie in $[2,L+1]\setminus\{L\}$, and every long side has at least four labels. We retain $c,u,w,s$ from Lemma~\ref{lem:endpoint}. Our aim is to rule out a negative coefficient when
+\begin{equation}\label{eq:sparse-regimes}
+ h\ge9,\qquad x=t/h\le1/6.
+\end{equation}
+Two probability thresholds will suffice. By Lemma~\ref{lem:endpoint}, if $P\le19/30$ then $Q\le Q_{3/2}(1/6,19/30)=284/285$. If also $s\le1/6$, we can allow a larger probability, since
+\begin{equation}\label{eq:sparse-budget}
+ P\le26/35\quad\Longrightarrow\quad
+ Q\le F(1/6,1/6,26/35)=1259/1260.
+\end{equation}
+
+\subsection{When a frequent part does not divide the target}
+
+\begin{lemma}[Non-divisor renewal bound]\label{lem:nondiv-renewal}
+Let $d\ge2$ with $d\nmid L$. Write $m=yh$ for the number of multiples of $d$ and $q=h-m\ge1$. Then
+\begin{equation}\label{eq:M-nondiv}
+ P\le
+ \begin{cases}
+  1/2 & q=1,\\
+  h/[2(h-1)] & q=2,\\
+  M_h(y):=\dfrac{1+y^4/[1+h(1-y)]}{1+y} & q\ge3.
+ \end{cases}
+\end{equation}
+For $h\ge9$ and $0\le v\le2/3$, we have the uniform implication
+\begin{equation}\label{eq:tail}
+ y\ge v\quad\Longrightarrow\quad P\le\max\{M_9(v),17/27\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Mark the $q \ge 1$ nonmultiples of $d$. At fixed internal orders of the multiples and nonmultiples, consecutive marked prefix counts cannot share residue $L \pmod{d}$, so feasible marked ranks are separated by at least $2$, and marked rank $0$ (pure short) is impossible since $d \nmid L$. At marked rank $q$ (pure long), reading from the right end, a pure long prefix uses at least three parts since $2(L + 1) < 3L + 1 \le R$, so its first two right labels are multiples of $d$ (probability $\frac{(m)_2}{(h)_2} \le y^2$). Conditioned on those two labels having sum $s_0 \le 2(L + 1)$, the remaining $h - 2$ labels have mass $N - s_0$, retain all $q$ markers, and cannot pack two disjoint subsets of mass $R - s_0 > 0$: indeed $2(R - s_0) - (N - s_0) = (n - 1)L + 1 - s_0 > 0$ unless $n = 3$ and $s_0 \in \{2L + 1, 2L + 2\}$, where $s_0 = 2L + 1$ is impossible ($L \notin \lambda$) and $s_0 = 2L + 2$ leaves $N - s_0 = 2L - 1$, in which two sets of mass $L - 1$ would leave a forbidden $1$. Thus Lemma~\ref{lem:packing} gives $E \le \frac{y^2}{q + 1}$.
+
+For $q\ge3$, Lemma~\ref{lem:renewal} gives $(1+y)P\le1+y^2 E$, proving the last bound. For $q=1$ every hit is pure, so $P=E\le y^2/2$. For $q=2$, let $r_1,r_2$ be the two nonzero residues. If $r_1+r_2\equiv L\pmod d$, neither residue alone can be $L$ modulo $d$. Thus $P=E\le y^2/3$. Otherwise a hit uses just one marker. At each fixed pair of internal orders its probability is at most
+\[
+ \max_{0\le i\le m}\frac{(i+1)(m-i+1)}{\binom h2}\le\frac{h}{2(h-1)}.
+\]
+
+For $h\ge9$ the first two bounds are at most $9/16$. When $q\ge3$, use $M_9(y)$ on $[v,2/3]$ and $(1+y^4/4)/(1+y)$ on $[2/3,1]$. Both functions are convex. Indeed, $y^4/(1+y)$ is nonnegative, increasing and convex, as is $1/[1+9(1-y)]$, and $1/(1+y)$ is convex. The two bounds agree at $2/3$ with value $17/27$, and the second has value $5/8$ at $1$. This proves~\eqref{eq:tail}.
+\end{proof}
+
+\begin{proposition}[Frequent parts of size two, three or four]\label{prop:large-wc}
+Under~\eqref{eq:sparse-regimes}, if $s\ge1/6$ then $Q<1$.
+\end{proposition}
+
+\begin{proof}
+Use the grouping in Lemma~\ref{lem:diag-pool} modulo $2$ if $s=w$, and modulo $3$ otherwise. Write $f_B=m_B/h$, $y=s+f_B$, and $r=s/(1-f_B)$. The case $y=1$ gives $P=0$. We use~\eqref{eq:tail} for large $y$ and~\eqref{eq:diag-cont} for the rest. In the latter applications $y<13/20$ and $f_B<1/4$, so
+\[
+ m_s=hs\ge2,\qquad q=h(1-y)>3,\qquad M=h(1-f_B)\ge7
+\]
+by integrality. Since $D_M(q)\le(1-2r)^2$, we may take
+\[
+ T=\max\{g(r),7/12\},\qquad g(r)=1-2r+2r^2.
+\]
+Consequently
+\begin{equation}\label{eq:simple-diag}
+ P\le T+2f_B(1-r-T)_++2f_B^3.
+\end{equation}
+
+\emph{First suppose $s\ge2/5$.}
+For $y\ge13/20$,~\eqref{eq:tail} gives $P\le\max\{M_9(13/20),17/27\}<19/30$.
+Otherwise $f_B<1/4$ and $2/5\le r\le y<13/20$, so $T=7/12$ by convexity of $g$. Hence
+\[
+ P\le 7/12+\tfrac12(3/5-7/12)+1/32<19/30.
+\]
+The first probability threshold applies.
+
+\emph{Now suppose $1/6\le s\le2/5$.}
+We claim that $P\le p(s):=97/120-2s/5$. If $f_B\ge1/5$, use~\eqref{eq:tail} with $v=s+1/5$. Otherwise $r\le1/2$. When $T=g(r)$ the first two terms of~\eqref{eq:simple-diag} equal
+\[
+ g(r)+2f_Br(1-2r)=g(s)-2(r-s)^2.
+\]
+When $T=7/12$, use $r\ge s$. Thus in all cases
+\[
+ P\le\max\left\{ M_9(s+1/5),\frac{17}{27},
+ g(s)+\frac{2}{125},
+ \frac7{12}+\frac25\left(\frac5{12}-s\right)+\frac2{125}\right\}.
+\]
+Every entry is convex in $s$. At $s=1/6,2/5$ the maxima are $1661/2250,739/1150$, respectively, below $p(1/6)=89/120$ and $p(2/5)=389/600$. This proves the claim. By the convexity assertion of Lemma~\ref{lem:endpoint},
+\[
+ Q\le F(s,1/6,p(s))\le\max\{479/480,155891/162000\}<1.
+\]
+\end{proof}
+
+\begin{proposition}[Small maximum multiplicity]\label{prop:small-f}
+Under~\eqref{eq:sparse-regimes}, if $m_*/h\le7/20$ then $Q<1$.
+\end{proposition}
+\begin{proof}
+We may assume $s<1/6$ by Proposition~\ref{prop:large-wc}. Lemma~\ref{lem:exchange} gives $\tau\le(7/20)\cdot9/14=9/40$, whence
+\[
+ P\le\frac{1+9/40}{2-7/20}=\frac{49}{66}<\frac{26}{35}.
+\]
+Apply~\eqref{eq:sparse-budget}.
+\end{proof}
+
+\begin{theorem}[A modal part not dividing $L$]\label{thm:nondivisor}
+Under~\eqref{eq:sparse-regimes}, if at least $m_*$ parts are multiples of some $d\ge2$ with $d\nmid L$, then $Q<1$.
+\end{theorem}
+\begin{proof}
+By the two preceding propositions we may take $s<1/6$ and $y\ge m_*/h>7/20$, where $y$ is the fraction of multiples of $d$. If $y=1$ then $P=0$. Otherwise~\eqref{eq:tail} gives $P\le\max\{M_9(7/20),17/27\}<26/35$. Again apply~\eqref{eq:sparse-budget}.
+\end{proof}
+
+\subsection{When a modal part divides the target}
+
+Suppose now that $d > 1$ divides $L$, with $m$ parts of $\lambda$ divisible by $d$ and $q = h - m \ge 3$ nonmultiples (marked). Choose a baseline $\frac{d}{d-1} \le A \le 2$; then every charged part ($\delta_i = (z(d_i) - A)_+ > 0$) has size $2 \le j < d$, so all multiples of $d$ are uncharged.
+
+Let $U_0$ bound the full hit probability, and let $U_1$ bound the residual hit probability after deleting any single prescribed charged label from the right end. If instead we delete a charged label of size $j \in [2, d-1]$ from the left end (and optionally a charged label of size $j' \in [2, d-1]$ from the right end), the short target has mass $L - j \equiv -j \not\equiv 0 \pmod{d}$ ($L - j \ge 1$) and the long target has mass $\equiv 1$ or $1 - j' \not\equiv 0 \pmod{d}$. Because both residues are nonzero, neither side can be pure; all $m$ multiples survive alongside $q - 1$ or $q - 2 \ge 1$ markers, so Lemma~\ref{lem:renewal} bounds the conditional hit probability by $B_0 = \frac{1}{1 + m/h}$. Expanding~\eqref{eq:endpoint-product} therefore gives
+\begin{equation}\label{eq:divisor-master}
+  Q \le \frac{A^2 U_0 + A \bar{\delta}(U_1 + B_0) + \bar{\delta}^2 B_0}{A + \bar{\delta}}
+  \le \min\Bigl\{A \max(U_0, U_1) + \bar{\delta} B_0,\ A U_0 + \bar{\delta}\bigl[B_0 + (U_1 - U_0)_+\bigr]\Bigr\},
+\end{equation}
+where $\frac{A^2 U_0 + A\bar{\delta}(U_1 + B_0) + \bar{\delta}^2 B_0}{A + \bar{\delta}} = \bar{\delta} B_0 + A \frac{A U_0 + \bar{\delta} U_1}{A + \bar{\delta}}$ and $\frac{A}{A + \bar{\delta}} \le 1$. Since $\bar{\delta} \le 2 - A < 1 < A$, the second expression in~\eqref{eq:divisor-master} increases weakly in both $U_0$ and $U_1$.
+
+\begin{theorem}\label{thm:divisor-many}
+Suppose a modal part size $d$ divides $L$, and $q$ parts are not divisible by $d$. If $q\ge4$ and $3(q-1)>n$, then $Q<1$ under~\eqref{eq:sparse-regimes}.
+\end{theorem}
+
+\begin{proof}
+By Propositions~\ref{prop:large-wc} and~\ref{prop:small-f} we may assume $s<1/6$ and $y=m/h\ge m_d/h>7/20$. Both $d$ and $L/d$ are greater than one, because $m_L=0$. Their prime factors exceed $n$, so both are at least five. Only the short side can be pure, and it then uses at least two multiples. By~\eqref{eq:renewal-length} its probability $E$ gives
+\[
+ (1+y)P\le1+y^3E.
+\]
+
+\emph{If $y\le2/3$}, a pure short hit starts with two multiples. It cannot start with $d,d$ followed by a nonmultiple, since $2d<L$. Consequently
+\[
+ E\le y^2-\frac{(m_d)_2q}{(h)_3}\le y^2-\frac{1-y}{11},
+\]
+since $m_d/h>7/20$ and $(m_d-1)/(h-1)>(7h/20-1)/(h-1)\ge43/160$, with $(7/20)(43/160)>1/11$. The polynomial
+\[
+ 1+y^5-\tfrac1{11}y^3(1-y)-\tfrac{26}{35}(1+y)
+\]
+is convex on $[7/20,2/3]$ since its second derivative is $y(220y^2+12y-6)/11$. It is negative at both endpoints. Thus $P<26/35$ and~\eqref{eq:sparse-budget} applies.
+
+\emph{If $y\ge2/3$}, choose a baseline $A$ and a packing bound $p$ as follows.
+\[
+  (A, p) = \begin{cases}
+    (5/4,\ 4/7) & \text{if } d = 5 \text{ (so } n \le 4\text{)}, \\
+    (7/6,\ 2/3) & \text{if } d \ge 7 \text{ and } n \le 6, \\
+    (11/10,\ 3/4) & \text{if } n \ge 7 \text{ (so } d \ge 11\text{)},
+  \end{cases}
+\]
+In all three cases $A\ge d/(d-1)$. After deleting $i=0$ or $1$ charged labels from the right, the long target remains nonzero modulo $d$. The multiples have total mass at most $N-8<(n+1)L$, so at most $n$ disjoint sets of mass $L$ can be packed among them. By Lemma~\ref{lem:packing} the pure-short probability is at most $n/(n+q-i)\le p$, using $q-i\ge3$ in the first two cases and $n<3(q-1)$ in the third. As above, we may take
+\[
+ U_i=\frac{1+p\rho_i^3}{1+\rho_i},\qquad \rho_i=\frac{m}{h-i}.
+\]
+Since $\rho_1\le9y/8$ and $(3/4)((9/8)^3-1)<1/3$, we have
+$(U_1-U_0)_+\le y^3/[3(1+y)]$.
+Only nonmultiples may be charged, and non-twos have head at most $3/2$. Hence
+\[
+ \bar\delta\le e(y):=\min\{(2-A)(1-y),\ (3/2-A)(1-y)+1/12\}.
+\]
+Applying~\eqref{eq:divisor-master} gives
+\[
+ Q\le\frac{M(y)}{1+y},\qquad
+ M(y)=A+e(y)+y^3\left(Ap+\tfrac13e(y)\right).
+\]
+On each side of $5/6$, $e$ is affine with slope at least $-1$. Thus
+$M''(y)=6y[Ap+(e(y)+ye'(y))/3]>0$.
+It suffices to check $M(y)-(1+y)<0$ at $2/3,5/6,1$. The entries below are the exact values of $M(y)/(1+y)$ at these points.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$A$ & $p$ & $2/3$ & $5/6$ & $1$\\
+\midrule
+$5/4$ & $4/7$ & $11191/11340$ & $65771/66528$ & $55/56$\\
+$7/6$ & $2/3$ & $4697/4860$ & $41581/42768$ & $35/36$\\
+$11/10$ & $3/4$ & $7691/8100$ & $3035/3168$ & $77/80$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each is strictly less than one.
+\end{proof}
+
+\begin{theorem}\label{thm:divisor-few}
+For any divisor $d > 1$ of $L$, let $q$ be the number of parts not divisible by $d$. If $q \le 3$ or $3(q - 1) \le n$, then $[e_\lambda] X_S \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Put $m = h - q$, $A = 1 + 1/n$, and $p = \min(n, m/2)$. Admissibility gives $d > n \ge 3$ (so $d \ge 5$), $N > n(L + 1)$ gives $h > n$, and $N \equiv 1 \pmod{d}$ gives $q \ge 1$. Because a pure short prefix uses at least two multiples of $d$ and $\wt(\text{multiples}) < (n + 1)L$, the packing number of mass-$L$ subsets among the multiples is at most $p$.
+
+If $q = 1$, the single marker has mass $\equiv 1 \pmod{d}$ and is $\ge 2$, so its size is at least $d + 1$; hence every part of $\lambda$ is at least $d \ge n + 1$, every head is at most $A$, every hit is pure, and Lemma~\ref{lem:packing} gives $Q \le A \frac{p}{p + 1} \le (1 + \frac{1}{n})\frac{n}{n + 1} = 1$.
+
+For $q \ge 2$, let us first bound the contribution of pure short hits to $Q$. By Proposition~\ref{prop:cut-cost}(b), a specified subset $I$ of $v$ multiples of mass $L$ (head sum $Z_I \le A v$, full head sum $Z$) occurs as a hitting prefix with probability $\frac{1}{\binom{h}{v}} = \frac{v!(m - v)!}{m!} \frac{(m)_v}{(h)_v}$, and its cut cost is $\frac{(Z_I / v)\bigl((Z - Z_I)/(h - v)\bigr)}{Z / h}$. Since $\frac{h}{(h - v)(h)_v} = \frac{1}{(h - 1)_v}$, assigning this cost to each of the $v!(m-v)!$ internal orderings of the multiples having $I$ as initial $v$-prefix shows that the total pure-short contribution to $Q$ equals the average over all $m!$ orderings of the multiples of
+\[
+  \frac{Z_I}{v}\Bigl(1 - \frac{Z_I}{Z}\Bigr) \frac{(m)_v}{(h - 1)_v} \le A \frac{(m)_v}{(h - 1)_v}.
+\]
+Because $\frac{(m)_v}{(h - 1)_v}$ is the exact probability that $v$ ordinary labels precede $q - 1 \ge 1$ markers, Lemma~\ref{lem:packing} bounds the pure-short contribution by $A \frac{p}{p + q - 1} \le A \frac{n}{n + 1} = 1$.
+
+If no nonempty proper subset of the $q$ markers sums to $0 \pmod{d}$, then every hit is pure and we are done. Assume otherwise, so $q \ge 3$ and the markers partition into two nonempty groups of sizes $j_1, j_2 \le q - 1$ summing to $0$ and $1 \pmod{d}$; since parts are $\ge 2$, each group has mass at least $d$. Notice that under either hypothesis $q \le 3$ or $3(q - 1) \le n < d$, we have $d \ge 2(q - 1) + 1 \ge 2j_i + 1$. For any $j$ markers of total mass $\ge d$ with $d \ge 2j + 1$, the head excess above $A \ge \frac{d}{d - 1}$ is bounded at size $s_0$ by $G(s_0) = (\frac{1}{s_0 - 1} - \frac{1}{d - 1})_+$, which is decreasing and convex on integers $s_0 \ge 2$. Repeatedly transferring $1$ unit from smaller parts $> 2$ to a largest part maximizes the sum when $j - 1$ parts equal $2$ and the remaining part is at least $d - 2j + 2 \ge 3$, giving group excess at most
+\[
+  (j - 1)\Bigl(1 - \frac{1}{d - 1}\Bigr) + \Bigl(\frac{1}{d - 2j + 1} - \frac{1}{d - 1}\Bigr) \le j - 1,
+\]
+since $\frac{1}{d - 2j + 1} \le \frac{j}{d - 1} \iff (j - 1)(d - 2j - 1) \ge 0$. Summing over the two marker groups yields $\bar{\delta} \le \frac{(j_1 - 1) + (j_2 - 1)}{h} = \frac{q - 2}{h}$. We now apply~\eqref{eq:divisor-master} with $B_0 = \frac{h}{h + m}$.
+
+\smallskip
+\noindent\emph{Subcase $q = 3$.}
+If $m \le 3$, then $h \le 6$ cannot accommodate three disjoint subsets of $\ge 2$ labels summing to $3L < N$, so Proposition~\ref{prop:circular} gives $[e_\lambda] X_S \ge 0$. Assume $m \ge 4$, so $p = \min(n, m/2) \ge 2$. Any mixed short hit uses a pair of markers summing to $0 \pmod{d}$. Fix the internal order of the $m$ multiples and let $E$ be its conditional pure-short probability. A specified eligible pair of markers fixes at most one ordinary rank $v \in \{0, \dots, m-1\}$. Put $u_1 = v + 1 \ge 1$ and $u_2 = m - v + 1 \ge 2$ ($u_1 + u_2 = m + 2 \ge 6$). Out of $D_3 = (m + 3)_3 = (u_1 + u_2)^3 - (u_1 + u_2)$ ordered placements of the $3$ labelled markers, placing the specified pair in the first $v + 2$ slots ($2\binom{v+2}{2} = u_1(u_1+1)$ ways) and the third marker in the last $m - v + 1 = u_2$ slots gives $u_1(u_1 + 1)u_2$ placements. Meanwhile, a pure short hit at this ordinary order uses at least $v + 1$ multiples, placing all $3$ markers in the last $m - v + 2 = u_2 + 1$ slots in $(u_2 + 1)_3 = u_2^3 - u_2$ ways, so $E \le (u_2^3 - u_2)/D_3$. Since
+\[
+  D_3 - (u_2^3 - u_2) - 5 u_1(u_1 + 1)u_2 = u_1\bigl[(u_1 - u_2)^2 + 2 u_2^2 - 5 u_2 - 1\bigr] \ge 0
+\]
+(for $u_2 \ge 3$, $2u_2^2 - 5u_2 - 1 \ge 2$; for $u_2 = 2$, $u_1 \ge 4$ gives $\ge 1$; for $u_2 = 1$, $u_1 \ge 5$ gives $\ge 12$), each eligible pair contributes conditional hit probability at most $\frac{1 - E}{5}$.
+
+Because total marker residue is $1 \pmod{d}$ and $d \ge 5$, not all three pairs can have residue $0$:
+\begin{itemize}[nosep]
+  \item \emph{Two eligible pairs:} Their common marker must have residue $-1 \pmod{d}$ and the other two have residue $1 \pmod{d}$, so all parts of $\lambda$ have size $\ge d - 1$ and head $\le 1 + \frac{1}{d - 2}$. Since $\EE[E] \le \frac{p}{p + 3} \le \frac{n}{n + 3}$, we have $P \le \EE\bigl[E + \frac{2}{5}(1 - E)\bigr] \le 1 - \frac{9}{5(n + 3)} \le 1 - \frac{1}{d - 1}$ (as $d - 1 \ge \max(n, 4)$ gives $9(d - 1) \ge 5n + 15$), whence $Q \le \frac{d - 1}{d - 2} P \le 1$.
+  \item \emph{One eligible pair:} Now $U_0 \le \EE\bigl[E + \frac{1}{5}(1 - E)\bigr] \le 1 - \frac{12}{5(p + 3)} \le 1 - \frac{2}{p + 3}$. Deleting any charged right marker of size $2 \le j < d$ leaves two markers summing to $1 - j \not\equiv 0 \pmod{d}$, so only pure short hits remain and $U_1 \le \frac{p}{p + 2} \le 1 - \frac{2}{p + 3}$. With $A \le 1 + \frac{1}{p}$, $\bar{\delta} \le \frac{1}{h}$, and $\bar{\delta} B_0 \le \frac{1}{2m + 3} \le \frac{1}{4p + 3}$, \eqref{eq:divisor-master} gives
+  \[
+    Q \le \Bigl(1 + \frac{1}{p}\Bigr)\Bigl(1 - \frac{2}{p + 3}\Bigr) + \frac{1}{4p + 3} = 1 - \frac{3p^2 - 4p - 3}{p(p + 3)(4p + 3)} < 1 \qquad (p \ge 2).
+  \]
+\end{itemize}
+
+\smallskip
+\noindent\emph{Subcase $q \ge 4$ with $3(q - 1) \le n$.}
+Put $s = q - 1 \ge 3$, so $n \ge 3s$ and $m = h - s - 1 \ge n - s \ge 2s$. After $i \in \{0, 1\}$ charged right deletions, $u_0 = q - i \in \{s, s + 1\}$ markers remain, only the short side can be pure (probability $\le \frac{p}{p + u_0}$), and~\eqref{eq:renewal-basic} with $\rho = \frac{m}{m + u_0}$ gives $U_i = \frac{1 + \rho^2 p / (p + u_0)}{1 + \rho}$. Since $s \le u_0 \le q$,
+\[
+  (2m + q)(1 - U_i) = \frac{(2m + q)m}{2m + u_0}\Bigl(1 - \frac{mp}{(m + u_0)(p + u_0)}\Bigr) \ge m\Bigl(1 - \frac{mp}{(m + s)(p + s)}\Bigr) =: F_0.
+\]
+Using $\bar{\delta} B_0 \le \frac{s - 1}{2m + q}$ and $A = 1 + \frac{1}{n}$ in~\eqref{eq:divisor-master}, $Q \le A(1 - \frac{F_0}{2m + q}) + \frac{s - 1}{2m + q} \le 1$ reduces upon clearing denominators (with $q = s + 1$) to $(n + 1)(F_0 - s + 1) \ge 2m + 2$. Because $m \ge 2s$ and $p \le m/2$ imply $\frac{sp}{m + s} \le \frac{m}{6}$, while $p \le n$, we have
+\[
+  F_0 - s = \frac{s}{p + s}\Bigl(m - s - \frac{sp}{m + s}\Bigr) \ge \frac{s}{n + s}\Bigl(\frac{5m}{6} - s\Bigr),
+\]
+and since $\frac{s(n + 1)}{n + s} \ge \frac{3s + 1}{4} \ge \frac{5}{2}$ for $n \ge 3s \ge 9$, we conclude that
+\[
+  (n + 1)(F_0 - s + 1) \ge (3s + 1) + \frac{5}{2}\Bigl(\frac{5m}{6} - s\Bigr) = 2m + 1 + \frac{m}{12} + \frac{s}{2} > 2m + 2. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:sparse}
+At a minimal admissible failure, every partition without ones for which $h\ge9$ and $x\le1/6$ satisfies $Q\le1$.
+\end{corollary}
+
+\begin{proof}
+A partition with $Q>1$ satisfies the standing hypotheses by Proposition~\ref{prop:circular} and Lemmas~\ref{lem:descent}--\ref{lem:length-bounds}. Choose a modal part size $d$. If $d\nmid L$, apply Theorem~\ref{thm:nondivisor}. If $d\mid L$, apply Theorem~\ref{thm:divisor-many} or~\ref{thm:divisor-few} according to the number of nonmultiples.
+\end{proof}
+
+% ======================================================================
+\section{Conditioning on the order of parts larger than two}\label{sec:completion}
+
+Suppose a partition without ones has a negative coefficient at a minimal admissible failure. By Proposition~\ref{prop:circular} and Lemmas~\ref{lem:descent}--\ref{lem:length-bounds} it contains three disjoint sets of mass $L$, its parts lie in $[2,L+1]\setminus\{L\}$, and every long side uses at least four labels. We have $h\ge n+4\ge7$ and $(n,h)\ne(4,8)$. Corollaries~\ref{cor:parity} and~\ref{cor:sparse} give $a\ge3$, $a>t$, and leave three cases.
+\begin{itemize}[nosep]
+  \item $t \ge 3$ with $x = t/h \in (1/6, 2/7)$ (where $2h > 7t \ge 21$ forces $h \ge 11$ and $b = h - t \ge 8$);
+  \item $t \in \{0, 1\}$ with $h \in \{7, 8\}$;
+  \item $t=2$ with $7\le h\le11$.
+\end{itemize}
+
+\subsection{At least three twos in the intermediate range}\label{subsec:intermediate}
+
+Condition on a fixed ordering of the $b = h - t$ non-twos; the $t$ twos then occupy a uniformly random $t$-subset of the $h$ slots. A cut having $j$ non-twos and $v$ twos on a specified end occurs with conditional probability
+\[
+  W_{jv} = \frac{\binom{j + v}{v} \binom{h - j - v}{t - v}}{\binom{h}{t}} = \frac{\binom{t}{v} \binom{b}{j}}{\binom{h}{j + v}}.
+\]
+When $W_{jv}>0$, the conditional cost of this cut depends only on the two sets of parts, so its contribution is $W_{jv}$ times that cost. We use the convention $W_{jv}=0$ for $v>t$.
+
+\begin{theorem}\label{thm:intermediate}
+Suppose $n\ge3$, $L\ge11$ is odd, all parts lie in $[2,L+1]\setminus\{L\}$, and each long side contains at least four labels. If $t\ge3$ and $1/6<x<2/7$, then $Q<1$.
+\end{theorem}
+
+\begin{proof}
+Here $h \ge 11$ and $b = h - t \ge 8$. Given a non-two ordering, inspect the left end for target $L$ and the right end for target $R$ for a block of $s \le 4$ non-twos summing to $C - 2d$ with $d \in \{0, 1\}$. Consecutive prefix sums of non-twos step by $\ge 3 > 2$, so at most one $(s, d)$ qualifies at each end; since $b \ge 8$, blocks of length $\le 4$ from opposite ends are disjoint and would have mass $\ge (L - 2) + (R - 2) = N - 4 > N - 2t$, so at most one end qualifies. Permuting the $s$ members of a qualifying block preserves its mass $C - 2d$ and all longer prefix sums, cannot create a shorter qualifying prefix (as any proper prefix has mass $\le C - 3 < C - 2$), and leaves the opposite $4$-element end untouched, partitioning the $b!$ non-two orders into conditioning classes.
+
+For $1 \le j \le 3$ and $v \ge 2$ (whenever $W_{j, v+1} > 0$), $x < 2/7$ implies $v(1 - x) > jx$ and hence
+\begin{equation}\label{eq:W-ratio}
+  \frac{W_{j, v+1}}{W_{jv}} = \frac{t - v}{h - j - v}\Bigl(1 + \frac{j}{v + 1}\Bigr) \le x\Bigl(1 + \frac{j}{v + 1}\Bigr) < \frac{4}{7}.
+\end{equation}
+For the first two cases we use the conditional version of~\eqref{eq:two-endpoint}. Set
+\[
+ A=3/2,\quad y=x/2,\quad p=\frac{y}{A+y},\quad B=1-x,\quad \rho_i=\frac{b}{h-i}.
+\]
+After $i$ endpoint deletions mark the $t-i\ge1$ remaining twos. Feasible counts of twos differ by at least two, since a nonempty segment of non-twos cannot have mass two. Lemma~\ref{lem:renewal} bounds the residual probability by $1/(1+\rho_i)$ plus the pure corrections. A pure end consisting of $r$ non-twos adds to the numerator
+\[
+ G_i(r)=
+ \begin{cases}
+ \rho_i(b)_{2r}/(h-i)_{2r},&2r\le b,\\
+ 0,&2r>b.
+ \end{cases}
+\]
+We may use $1+\rho_i\ge 2-x$ in each denominator.
+
+\smallskip
+\noindent\emph{Case 1: No inspected block.}
+A pure end after deletions has length at least five. In~\eqref{eq:two-endpoint}, replace $(t)_2/[4(h)_2]$ by $y^2$ and all renewal denominators by $1+B=2-x$. The terms without a pure correction give $(A+y)/(2-x)<1$. This suffices if $b<10$.
+
+Suppose $b\ge10$, so $h\ge13$. A non-two prefix cannot sum to both $C$ and $C-2$. Moreover the two ends cannot both contribute corrections, even for different deletions, since two disjoint blocks of combined mass at least $N-4$ would exceed the total mass of the non-twos. As $G_i(r)$ decreases with $r$, the correction to the numerator before division by $(A+y)(2-x)$ is bounded by the larger of
+\[
+ A^2G_0(5)+AyG_1(5),\qquad AyG_1(5)+y^2G_2(5).
+\]
+These correspond to a pure block of mass $C$ or $C-2$. The first dominates, since
+\[
+ \frac{G_2(5)}{G_0(5)}
+ =\frac{h}{h-2}\frac{h}{h-10}\frac{h-1}{h-11}\le\frac{338}{11},
+ \qquad y^2<1/49.
+\]
+Set $a_{10}=(b)_{10}/(h)_{10}$. The first expression equals
+\[
+ ABa_{10}\left(A+\frac{th}{2(h-10)(h-1)}\right)
+ \le ABa_{10}\left(A+\frac{t}{2(h-11)}\right).
+\]
+Retaining just the last factor of $a_{10}/B^{10}$ gives
+\[
+ \frac{a_{10}}{B^{10}}\le1-\frac{9x}{B(h-9)}
+ \le1-\frac{11x}{3(h-11)},\qquad
+ \frac{A+t/[2(h-11)]}{A+y}\le1+\frac{11x}{3(h-11)}.
+\]
+Here $27(h-11)\ge11(h-9)$ for $h\ge13$. The product of the two ratios is therefore at most one. We conclude that
+\[
+ Q_{\rm cond}\le\frac{3+x+3(1-x)^{11}}{2(2-x)}<1.
+\]
+Indeed, the convex function $3(1-x)^{11}+3x-1$ is negative at $1/6$ and $2/7$.
+
+
+\smallskip
+\noindent\emph{Case 2: Block with $d = 1$.}
+The inspected block has mass $C-2$. Only a deletion at this end can produce a pure correction here. At the opposite end, a pure block with $2r\le b$ would be disjoint from the inspected block since $s\le4\le b/2$. Their combined mass would exceed $N-2t$, which is impossible.
+
+If $s=1$, then $C=L$, since $R-2>L+1$. As $L$ is odd, the only possible cell is $(1,1)$. Thus
+\[
+ Q_{\rm cond}\le2W_{1,1}=\frac{4x(1-x)}{1-1/h}<44/49.
+\]
+For $2\le s\le4$ use $G_i(s)\le\rho_i^5$. The single deletion at the inspected end and the double deletion give
+\[
+ Q_{\rm cond}\le\frac{A+y+y[(1-p)\rho_1^5+p\rho_2^5]}{2-x}.
+\]
+For $x\le1/4$ the bracket is strictly less than one and $3/2+x\le2-x$. For $x>1/4$, the inequality $1/h=x/t\le x/3$ gives
+$\rho_i\le(1-x)/(1-ix/3)$, so $\rho_1<9/11$, $\rho_2<9/10$ and $p<2/23$. The bracket is below $(21/23)(9/11)^5+(2/23)(9/10)^5<1/2$. Now $3/2+3x/4<2-x$ gives $Q_{\rm cond}<1$.
+
+\smallskip
+\noindent\emph{Case 3: A block with $d=0$.}
+Here $s$ non-twos already sum to the target $C$. We have $2\le s\le4$, with $s=4$ if $C=R$. Average over all internal orders of this block, keeping the other non-twos fixed. We show that the conditional expectation satisfies
+\begin{equation}\label{eq:block-bound}
+ Q_{\rm cond}\le
+ \left(X_s+\frac{s}{h}\left(\frac74-X_s\right)\right)W_{s,0}
+     +2q_s W_{s-1,2},
+\end{equation}
+with constants given in the following table. The last column will be used to check that the bound is strictly less than one.
+\begin{center}
+\begin{tabular}{@{}cccr@{}}
+\toprule
+$s$ & $X_s$ & $q_s$ & Minimum coefficient ratio\\
+\midrule
+2 & $37/28$ & $1/2$ & $13/2448$\\
+3 & $17/12$ & $3/4$ & $17/2592$\\
+4 & $35/24$ & $7/8$ & $479/31104$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The full block.}
+Its mean head weight is at most $X_s$. For $s=2,3$, convexity of $z$ and $C\ge11$ give the extremal choices $(3,8)$ and $(3,3,5)$, respectively. For $s=4$ at least one part is at least four, since $L$ is odd and $R>12$. The other side has mean at most $3/2+t/[2(h-s)]\le7/4$, since $t/h<2/7$ and $h\ge11$. Applying~\eqref{eq:Ck-linear} on the inspected side proves the first term of~\eqref{eq:block-bound}.
+
+\emph{Earlier cuts.}
+Every other hit uses $j<s$ members of the block and replaces the omitted mass by $v$ twos. Thus $v\ge2$ and the omitted parts contain an even number of odds. For $C=L$ at least one odd must remain. For $C=R$ we have
+$L\ge3(b-4)+2t>4t+1$ by $2b>5t$ and $b\ge8$. At least three block members exceed $2t$, since otherwise $R\le2(L+1)+4t\le3L$. Hence a long block permits only $j=3$, and the sole part that can be omitted, if it exists, is last with probability $1/4$. This gives at most $W_{3,2}/4$ by~\eqref{eq:W-ratio}.
+
+For a short block let $o$ be its number of odds. The following table bounds the probability of an earlier cut, before multiplication by the cost bound $2$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$s$ & $o$ & $j=1$ & $j=2$ & $j=3$\\
+\midrule
+2 & 1 & $W_{1,2}/2$ & --- & ---\\
+3 & 1 & $W_{1,4}/3$ & $2W_{2,2}/3$ & ---\\
+3 & 3 & $W_{1,3}$ & $0$ & ---\\
+4 & 1 & $W_{1,4}/4$ & $W_{2,4}/2$ & $3W_{3,2}/4$\\
+4 & 3 & $3W_{1,4}/4$ & $W_{2,3}/2$ & $W_{3,2}/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, the first $j$ members contain $p$ odds with probability
+$\binom{o}{p}\binom{s-o}{j-p}/\binom{s}{j}$. Keep only odd $p$. Each omitted odd weighs at least three and each omitted even at least four. This gives a lower bound on $v$, which we may cap at four by~\eqref{eq:W-ratio}. For example, in the last row at $j=2$, one odd and one even must remain. The two omitted odds require at least three twos.
+
+To sum the rows, use $t/b<2/5$ and
+\[
+ \frac{W_{1,3}}{W_{2,2}}=\frac{2(t-2)}{3(b-1)}<\frac4{15},\quad
+ \frac{W_{2,3}}{W_{3,2}}=\frac{t-2}{b-2}<\frac25,\quad
+ \frac{W_{1,4}}{W_{3,2}}=\frac{(t-2)(t-3)}{2(b-1)(b-2)}<\frac2{25}.
+\]
+Also $W_{j,4}\le W_{j,3}/2$ for $j=1,2$ by the first inequality in~\eqref{eq:W-ratio}. The two rows for $s=3$, divided by $W_{2,2}$, are bounded by $2/3+2/45$ and $4/15$. The two rows for $s=4$, divided by $W_{3,2}$, are bounded by $3/4+1/10+1/50$ and $1/4+1/5+3/50$. These bounds give the stated $q_s$, proving~\eqref{eq:block-bound}.
+
+\emph{A polynomial check for all block lengths.}
+The three inequalities can be verified together using only products of linear factors. Put
+\[
+ D=h(h)_{s+1},\quad
+ E=D-\bigl[hX_s+s(7/4-X_s)\bigr](b)_s(h-s)
+     -2q_s\binom{s+1}{2}h(b)_{s-1}(t)_2 .
+\]
+Then $E/D$ is one minus the right side of~\eqref{eq:block-bound}. To cover the whole parameter range set
+\[
+ u=\frac{6x-1}{2-7x}\ge0,\qquad v=t-3\ge0.
+\]
+Thus $t=3+v$ and $h=(6+7u)(3+v)/(1+2u)$. On multiplying both $D$ and $E$ by $(1+2u)^{s+2}$ we obtain polynomials $\widehat D,\widehat E$. Each linear factor $ah+ct+d$ becomes
+\[
+ (18a+3c+d)+(21a+6c+2d)u+(6a+c)v+(7a+2c)uv.
+\]
+The last column of the first table gives the minimum of
+$[u^iv^j]\widehat E/[u^iv^j]\widehat D$ over $0\le i,j\le s+2$.
+For reproducibility, start each product with $C_{00}=1$ and all other entries zero. For a factor with coefficients $(a_0,a_1,a_2,a_3)$ in the displayed order, replace the array by
+\[
+ C'_{ij}=a_0 C_{ij}+a_1 C_{i-1,j}+a_2 C_{i,j-1}+a_3 C_{i-1,j-1},
+\]
+taking out-of-range entries as zero. Subtract the two products in $E$ after expansion. All coefficients of $\widehat D$ are positive, and all three minima are positive. This proves $Q_{\rm cond}<1$. Averaging over the conditioning classes completes the proof.
+\end{proof}
+
+\subsection{At most two twos and completion of the proof}\label{subsec:small-h}
+
+\noindent\textbf{No twos ($t = 0$, $h \in \{7, 8\}$).}
+Lemma~\ref{lem:length-bounds} forces $n=3$. Write $m=h-a$ for the number of even parts. Each of the three disjoint short sets contains an odd part, and each two-label short set contains an even part. They use at most $h-1$ labels. Thus for $h=7$ they are three pairs with one remaining label $L+1$, giving $m=4$. For $h=8$ at least two are pairs, and $a$ is odd since $N$ is odd, giving $m=3$ or $5$.
+
+Mark the odds in Lemma~\ref{lem:renewal}. Only a long side can be pure, and its length $r\ge4$ gives $2r>m$, so $P\le h/(h+m)$. For $(h,m)=(7,4),(8,5)$ the cost bound $3/2$ suffices. For $(h,m)=(8,3)$ use the following upper bounds on the two means.
+\[
+\begin{array}{c|ccc}
+ k & 2 & 3 & 4\\ \hline
+ X & 37/28 & 17/12 & 3/2\\
+ Y & 3/2 & 43/33 & 5/4
+\end{array}
+\]
+For $k=2,3$ the short-side estimates follow from convexity as in Theorem~\ref{thm:intermediate}. For $k=3$ the most unequal vector in $[3,L+1]^5$ with sum $3L+1$ is $(L+1,L+1,L-7,3,3)$, so the mean is bounded by its value at $L=11$. For $k=4$ the secant bound $z(d)\le3/2-(d-3)/(2L)$ gives $Y\le3/2-(3L-11)/(8L)\le5/4$. Each column gives $C_k<11/8$, so $Q\le(11/8)(8/11)=1$.
+
+\medskip
+\noindent\textbf{One two ($t = 1$, $h \in \{7, 8\}$).}
+Fix an ordering $\pi$ of the $b = h - 1 \in \{6, 7\}$ non-twos; the single $2$ enters any slot with probability $1/h$. Because non-two partial sums step by $\ge 3 > 2$, at most one short cut $(s, d)$ ($s$ non-twos and $d \in \{0, 1\}$ twos, with $2 \le k = s + d \le h - 4$ and $r = h - k \ge 4$) is feasible at fixed $\pi$. Using~\eqref{eq:Ck-linear}:
+\begin{itemize}[nosep]
+  \item if $d = 1$, the $2$ lies in the first $k$ slots (probability $k/h$), $X \le \frac{3}{2} + \frac{1}{2k}$, and $Y \le \frac{3}{2}$, giving conditional cost $T_{\mathrm{cond}}(\pi) \le \frac{3k}{2h} + \frac{h - k}{2h^2} \le \frac{25}{32} < V_1 := \frac{5}{6}$;
+  \item if $d = 0$, the $2$ lies in the last $r$ slots (probability $r/h$) and $Y \le \frac{3}{2} + \frac{1}{2r}$: for $s = 2$, convexity of $z$ gives $X \le \frac{1}{2}(z(3) + z(8)) = \frac{37}{28}$ and $T_{\mathrm{cond}}(\pi) \le \frac{r}{h^2}(\frac{37}{28}r + 3 + \frac{1}{r}) \le \frac{233}{224} < U_1 := \frac{19}{18}$; for $s = 3$, $X \le \frac{3}{2}$ gives $\frac{3}{2} - \frac{9h - 3}{2h^2} < 1$; and for $s = 4$ ($h = 8$), $X \le \frac{3}{2}$ gives $\frac{25}{32} < V_1$.
+\end{itemize}
+Notice that $1 - V_1 = 3(U_1 - 1)$. In a uniform ordering $\pi$ of the $b$ non-twos ($a \ge 3$ odds and $e = b - a$ evens), let $D_{\mathrm{ev}}$ be the event that the first two non-twos have opposite parities, and $E_{\mathrm{ev}}$ the disjoint event that the first two have equal parity and the third is even. Since $L$ is odd, $(2, 0)$ cuts lie in $D_{\mathrm{ev}}$ and $(3, 0)$ cuts avoid $E_{\mathrm{ev}}$, so $T_{\mathrm{cond}}(\pi) \le 1 + (U_1 - 1)\ind_{D_{\mathrm{ev}}}(\pi) - (1 - V_1)\ind_{E_{\mathrm{ev}}}(\pi)$. For $e = 0$, $Q \le 1$ is immediate; for $e \ge 1$, $\PP(D_{\mathrm{ev}}) = \frac{2ae}{(b)_2}$, $\PP(E_{\mathrm{ev}}) = \frac{(e)_3 + (a)_2 e}{(b)_3}$, and
+\[
+  3\bigl[(e - 1)(e - 2) + a(a - 1)\bigr] - 2a(b - 2) = (a - e)(a - e - 1) + 2(e - 2)(e - 3) + 2(a - 3) \ge 0
+\]
+gives $\PP(E_{\mathrm{ev}}) \ge \frac{1}{3}\PP(D_{\mathrm{ev}})$ and hence $Q = \EE[T_{\mathrm{cond}}] \le 1$.
+
+\medskip
+\noindent\textbf{Two twos ($t=2$, $7\le h\le11$).}
+At $h = 7$, Lemma~\ref{lem:length-bounds} gives $n = 3$ ($N = 4L + 1$ odd), so $a \in \{3, 5\}$. If $a = 5$, all five non-twos are odd ($m_B = 0$ in Modulo~$2$), so~\eqref{eq:diag-discrete} gives $P \le P_2(7, 5) = \frac{7}{12}$ and~\eqref{eq:Q-32} gives $Q \le Q_{3/2}(\frac{2}{7}, \frac{7}{12}) = \frac{1261}{1288} < 1$. If $a = 3$, three pairwise disjoint subsets of mass $L$ use two labels each (one odd, one even) and leave a single even label of maximal size $N - 3L = L + 1$. Since two of the three paired even labels are $2$'s and the third is $e_3 \ge 4$, the three odd parts are $L - 2, L - 2, L - e_3$, whose sum $3L - 4 - e_3 \ge 2L - 3 > L$ prevents any $3$-odd short hit. Each $L - 2$ hits only with one of the two $2$'s (probability $\frac{2}{\binom{7}{2}} = \frac{2}{21}$), while $L - e_3$ hits with $e_3$ ($\frac{1}{21}$) and, if $e_3 = 4$, also with $\{2, 2\}$ ($\frac{1}{\binom{7}{3}} = \frac{1}{35}$). Thus $P \le \frac{2}{21} + \frac{2}{21} + \frac{1}{21} + \frac{1}{35} = \frac{4}{15}$ and $Q \le 2P \le \frac{8}{15} < 1$.
+
+For $8\le h\le11$ put $k=\max(2+m_4,m_3)$. We have $m_3\le h-4$, since otherwise at most one part exceeds three and the total mass is at most $L+3h-4<4L+1$. Also $2+m_4\le h-a\le h-3$, so $2\le k\le h-3$.
+
+Choose the grouping modulo $2$ or $3$ for which $m_s=k$. We have $q\ge2$ because there are at least three odds and two twos. For clarity, the following is the full finite calculation. For each pair $(h,k)$ let $q$ run from $2$ to $h-k$. Set $m_B=h-k-q$ and take the bound in~\eqref{eq:M-nondiv} at $y=1-q/h$. If $k+q\ge7$, take the smaller of this bound and~\eqref{eq:diag-discrete}. Maximizing over $q$ gives the following upper bounds.
+\[
+  P \le \begin{cases}
+    27/40 & \text{if } (h, k) = (8, 2), \\
+    7/10 & \text{if }9\le h\le11\text{ and }k=2,\\
+    16/25 & \text{if }k=3,\\
+    5/8 & \text{if }h=11\text{ and }k=4,\\
+    3/5 & \text{if } k\ge\lceil2h/5\rceil.
+  \end{cases}
+\]
+For $k<2h/5$, apply~\eqref{eq:linear-endpoint} with $s=k/h$ and $X=2/h$. For each fixed $k$ the smallest permissible $h$ gives the largest bound. For $k\ge2h/5$ use~\eqref{eq:Q-32}. The five resulting bounds are
+\[
+\begin{array}{ll}
+ F(1/4,1/4,27/40)=79/80, & F(2/9,2/9,7/10)=3211/3240,\\
+ F(3/8,1/4,16/25)=12659/12800, & F(4/11,2/11,5/8)=119249/127776,\\
+ Q_{3/2}(1/4,3/5)=64/65.&
+\end{array}
+\]
+This finishes the small cases.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:necessity} proves necessity. If sufficiency failed, the base cases in Section~1 would give a fixed $L\ge11$ with a least failing admissible multiplier $n\ge3$. By Proposition~\ref{prop:cut-cost} some partition without ones would have $Q>1$. Corollaries~\ref{cor:parity} and~\ref{cor:sparse} reduce such a partition to the three cases at the start of Section~\ref{sec:completion}. Theorem~\ref{thm:intermediate} and the small cases just proved rule out all three.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{BCIM18}
+A.~E. Brouwer, S.~M. Cioab\u{a}, F.~Ihringer, and M.~McGinnis,
+\emph{The smallest eigenvalues of Hamming graphs, Johnson graphs and other distance-regular graphs with classical parameters},
+J. Combin. Theory Ser. B \textbf{133} (2018), 88--121.
+
+\bibitem{SW16}
+J.~Shareshian and M.~L. Wachs,
+\emph{Chromatic quasisymmetric functions},
+Adv. Math. \textbf{295} (2016), 497--551.
+
+\bibitem{Sta95}
+R.~P. Stanley,
+\emph{A symmetric function generalization of the chromatic polynomial of a graph},
+Adv. Math. \textbf{111} (1995), 166--194.
+
+\bibitem{TWW27}
+D.~Q.~B. Tang, D.~G.~L. Wang, and M.~M.~Y. Wang,
+\emph{The spiders $S(4m + 2, 2m, 1)$ are $e$-positive},
+Discrete Math. \textbf{350}(3) (2027), 115518 (theorem numbering follows arXiv:2405.04915v4).
+
+\bibitem{WW21}
+D.~G.~L. Wang and M.~M.~Y. Wang,
+\emph{The $e$-positivity and Schur positivity of the chromatic symmetric functions of some trees},
+arXiv:2112.06619v1.
+
+\bibitem{WW23}
+D.~G.~L. Wang and M.~M.~Y. Wang,
+\emph{The $e$-positivity and Schur positivity of some spiders and broom trees},
+Discrete Appl. Math. \textbf{325} (2023), 226--240.
+
+\bibitem{Zhe22}
+K.~Zheng,
+\emph{On the $e$-positivity of trees and spiders},
+J. Combin. Theory Ser. A \textbf{189} (2022), 105608.
+
+\end{thebibliography}
+
+\end{document}
