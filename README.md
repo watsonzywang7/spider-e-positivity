@@ -1,8 +1,12 @@
 # Elementary positivity of the spiders $S(nL,L-1,1)$
 
+**David G.L. Wang** and **Watson Z.Y. Wang**
+
+School of Mathematics and Statistics, Beijing Institute of Technology, Beijing 102400, China
+
 **Revised preprint · Not yet peer-reviewed**
 
-[Read the paper (PDF)](spider_epositivity_revised.pdf) · [View the LaTeX source](spider_epositivity_revised.tex) · [Inspect the numerical checks](verify_bounds.py)
+[Read the paper (PDF)](spider_epositivity.pdf) · [View the LaTeX source](spider_epositivity.tex) · [Inspect the numerical checks](verify_bounds.py)
 
 ## Main result
 
@@ -47,9 +51,9 @@ These checks cover the specified calculations. The general proof and its hypothe
 Use a LaTeX distribution with pdfLaTeX, such as TeX Live or MiKTeX. Run the following commands from the repository root to resolve the table of contents and cross-references.
 
 ```sh
-pdflatex -halt-on-error spider_epositivity_revised.tex
-pdflatex -halt-on-error spider_epositivity_revised.tex
-pdflatex -halt-on-error spider_epositivity_revised.tex
+pdflatex -halt-on-error spider_epositivity.tex
+pdflatex -halt-on-error spider_epositivity.tex
+pdflatex -halt-on-error spider_epositivity.tex
 ```
 
-The bibliography is included in the source. The build produces `spider_epositivity_revised.pdf`.
+The bibliography is included in the source. The build produces `spider_epositivity.pdf`.
